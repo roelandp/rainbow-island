@@ -366,6 +366,14 @@ const LONG = {
   almost: 'daughter', // "dochter"
 }
 
+/** The right answer to the sum on screen ("7 × 8 ="). */
+async function somAnswer(page) {
+  const text = await page.evaluate(() => document.querySelector('.som')?.textContent ?? '')
+  const m = text.match(/(\d+)\s*×\s*(\d+)/)
+  if (!m) throw new Error(`no sum on screen: "${text}"`)
+  return Number(m[1]) * Number(m[2])
+}
+
 function steps() {
   const q = (name, word, type, after) => ({
     name,
@@ -589,6 +597,101 @@ function steps() {
         await page.evaluate(() => (window.__app.nextAnimal = window.__app.__origNextAnimal))
       },
     },
+    // ---------- times tables ----------
+    { name: 'tafels-start', run: async (page) => { await profile(page, "p.settings.vak = 'tafels'"); await goTo(page, 'menu'); await sleep(1500) } },
+    {
+      name: 'som-question',
+      run: async (page) => {
+        await goTo(page, 'sommen')
+        await page.waitForFunction(() => /:/.test(document.querySelector('.q-who')?.textContent ?? ''), null, { timeout: 9000 }).catch(() => {})
+        await sleep(600)
+      },
+    },
+    {
+      name: 'som-help',
+      run: async (page) => {
+        await page.locator('.som-help button').first().click().catch(() => {})
+        await sleep(1500)
+      },
+    },
+    {
+      name: 'som-wrong',
+      run: async (page) => {
+        await goTo(page, 'sommen')
+        await page.waitForFunction(() => /:/.test(document.querySelector('.q-who')?.textContent ?? ''), null, { timeout: 9000 }).catch(() => {})
+        await sleep(2000) // slow enough not to count as guessing
+        const right = await somAnswer(page)
+        const wrong = String(right + 1).slice(0, String(right).length).padStart(String(right).length, '1')
+        await page.keyboard.type(wrong === String(right) ? String(right + 2) : wrong)
+        await sleep(2200) // the steunsom builds up step by step
+      },
+    },
+    {
+      name: 'som-autoplay',
+      shots: false,
+      run: async (page, ctx) => {
+        await goTo(page, 'sommen')
+        let answered = 0
+        let last = null
+        const t0 = Date.now()
+        while (Date.now() - t0 < 120_000) {
+          if (await page.evaluate(() => Boolean(document.querySelector('.sheet.result')))) break
+          const label = await page.evaluate(() => (document.querySelector('.som-answer.empty') ? document.querySelector('.som')?.textContent : null))
+          if (!label || label === last) { await sleep(250); continue }
+          last = label
+          answered++
+          await sleep(300)
+          await page.keyboard.type(String(await somAnswer(page)))
+          await sleep(300)
+        }
+        ctx.note(`sommen autoplay answered ${answered} sums in ${Math.round((Date.now() - t0) / 1000)}s`)
+        await sleep(1800)
+        if (!(await page.evaluate(() => Boolean(document.querySelector('.sheet.result'))))) throw new Error('sommen autoplay did not reach the result screen')
+        await ctx.shot('som-result')
+      },
+    },
+    { name: 'tafelkaart', run: async (page) => { await goTo(page, 'tafelkaart'); await sleep(1000) } },
+    {
+      name: 'tafelkaart-sommen',
+      run: async (page) => {
+        await goTo(page, 'tafelkaart')
+        await sleep(400)
+        await page.locator('[role=tab]').nth(1).click()
+        await sleep(600)
+      },
+    },
+    {
+      name: 'tafelkaart-detail',
+      run: async (page) => {
+        await page.locator('.overlay').count().then((n) => n === 0 && page.locator('[aria-label^="2 keer"]').first().click()).catch(() => {})
+        await sleep(600)
+      },
+    },
+    { name: 'tafeltoets-intro', run: async (page) => { await goTo(page, 'tafeltoets'); await sleep(800) } },
+    {
+      name: 'tafeltoets-question',
+      run: async (page) => {
+        await page.locator('.screen button.btn.primary').first().click()
+        await sleep(600)
+      },
+    },
+    {
+      name: 'tafeltoets-result',
+      run: async (page, ctx) => {
+        let i = 0
+        for (; i < 60; i++) {
+          const has = await page.evaluate(() => Boolean(document.querySelector('.som')))
+          if (!has) break
+          const right = await somAnswer(page)
+          await page.keyboard.type(String(i % 7 === 3 ? right + 1 : right))
+          await sleep(350)
+        }
+        ctx.note(`tafeltoets: answered ${i} sums`)
+        await sleep(800)
+      },
+    },
+    { name: 'tafels-instellingen', run: async (page) => { await goTo(page, 'instellingen'); await sleep(800) } },
+    { name: 'tafels-off', shots: false, run: async (page) => { await profile(page, "p.settings.vak = 'woorden'") } },
     {
       name: 'start-tired',
       run: async (page) => {

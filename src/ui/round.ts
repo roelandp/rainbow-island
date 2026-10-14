@@ -17,6 +17,8 @@ import { el } from './dom'
 export const ROUND_LENGTH = 10
 
 export interface RoundResult {
+  /** Times tables instead of words: learned and weak then hold sums like "7 x 8". */
+  vak?: 'tafels'
   earned: ItemId[]
   /** Build time earned this round, in seconds. */
   seconds: number

@@ -98,3 +98,10 @@ Live: https://roelandp.github.io/rainbow-island/ (Pages via Actions).
 - Ollie de olifant is het zesde dier. Regenboog in de lucht (alleen als er genoeg lucht in beeld is), regenboog-meubels, meisjesachtige aankleed-items.
 - Controle: `node scripts/screenshots.mjs` (zie kop van het script), screenshots in `screenshots/` (gitignored).
 - Open: `wake.webp` heeft geen pose; in headless Chrome geeft GLTFLoader "Couldn't load texture blob" (op de iPad nalopen).
+
+### Wijzigingen 14 oktober: tafels (overgenomen uit Kit Nugget Eiland)
+- De toets van 8 oktober is geweest. Het tafelspel van Kit Nugget Eiland (commits 20e93bb en 054f355 daar) is hierheen gekopieerd, met dezelfde gameplay: schakelaar Woordjes / Tafels op het startscherm (`settings.vak`), sommenronde van 15 met numpad (`ui/sommen.ts`), hulp met steunsom, visje, Tafelkaart met grafieken, proeftoets tafels, tafels kiezen in Instellingen, cadeau per tafel en vuurtorentje bij alle tien. Engine in `src/engine/tafels/`.
+- Verschillen met Kit Nugget: geen Papa (dus geen dubbele punten), geen import uit Kit Nugget Klimt, dierzinnetjes voor sommen (`askSom`) met Katrien en Ollie.
+- Opslag schema 2 (`profile.tafels`); een bestaande save krijgt lege tafels.
+- Eilandgroei: woorden (geleerd + bijna) en geautomatiseerde sommen samen, een strook per 5 woorden of 10 sommen, max 13x13.
+- Screenshots: de stappen `tafels-*`, `som-*`, `tafelkaart*` en `tafeltoets-*` in `scripts/screenshots.mjs`. De typ-stappen falen sinds Wyne niet meer typt.

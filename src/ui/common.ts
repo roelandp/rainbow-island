@@ -93,15 +93,25 @@ export function lootList(items: { id: ItemId; n: number }[]): HTMLElement {
   return wrap
 }
 
-/** A bar towards the next strip of land, with what it takes in words. */
+/** A bar towards the next strip of land, with what it takes in words or sums (whichever is being practised). */
 export function growthBar(app: App): HTMLElement {
-  const { fill, toGo } = growthProgress(app.growTotal(), 0)
+  const facts = app.factTotals()
+  const { fill, toGo, factsToGo } = growthProgress(app.growTotal(), 0, facts.auto, facts.quick)
+  const label =
+    app.vak === 'tafels'
+      ? `Nog ${factsToGo} ${factsToGo === 1 ? 'som' : 'sommen'} goed leren, dan groeit het eiland`
+      : `Nog ${toGo} ${toGo === 1 ? 'woord' : 'woorden'} goed leren, dan groeit het eiland`
+  const sub =
+    app.vak === 'tafels' && facts.quick > 0
+      ? `${facts.quick} ${facts.quick === 1 ? 'som gaat' : 'sommen gaan'} al goed. Blijf oefenen, dan zitten ze er zo in!`
+      : null
   const fillEl = el('div.grow-fill')
   const bar = el(
     'div.grow',
     {},
-    el('div.grow-label', {}, el('span', { text: '🏝️' }), el('span', { text: `Nog ${toGo} ${toGo === 1 ? 'woord' : 'woorden'} goed leren, dan groeit het eiland` })),
+    el('div.grow-label', {}, el('span', { text: '🏝️' }), el('span', { text: label })),
     el('div.grow-track', {}, fillEl),
+    sub ? el('div.grow-sub', { text: sub }) : null,
   )
   // Grow into place, so a change after a round is visible.
   requestAnimationFrame(() => requestAnimationFrame(() => (fillEl.style.width = `${Math.round(fill * 100)}%`)))

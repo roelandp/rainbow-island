@@ -8,6 +8,8 @@ export interface AnimalInfo {
   ask: string[]
   /** Greeting lines with `{woord}`, replaced by the English word (or "dit woord"). Used when the English is shown. */
   askWord: string[]
+  /** Lines for a times-table sum, with `{som}` replaced by e.g. "7 x 8". */
+  askSom: string[]
   /** Lines when the answer is right. */
   happy: string[]
   /** Gentle lines after a wrong answer: never punishing, encouraging. */
@@ -30,6 +32,11 @@ export const ANIMALS: AnimalInfo[] = [
       'Hoi Katrien! Wat is {woord} in het Nederlands?',
       'Kwak kwak! Ik hoorde {woord}. Wat is dat?',
       'Katrien, ken jij {woord}?',
+    ],
+    askSom: [
+      'Kwak! Hoi Katrien! Hoeveel is {som}?',
+      'Kwak kwak! Ik tel mijn veren. Weet jij {som}?',
+      'Kwak! Help je mij even met {som}?',
     ],
     happy: [
       'Kwak! Helemaal goed!',
@@ -67,6 +74,11 @@ export const ANIMALS: AnimalInfo[] = [
       'Ik dacht onderweg aan {woord}. Wat is dat ook alweer?',
       'Neem je tijd. Wat betekent {woord}?',
     ],
+    askSom: [
+      'Rustig aan... hoeveel is {som}?',
+      'Neem je tijd, Katrien. Wat is {som}?',
+      'Ik reken altijd langzaam. Weet jij {som}?',
+    ],
     happy: [
       'Heel goed, Katrien. Rustig en knap.',
       'Mooi zo. Dat weet je echt.',
@@ -102,6 +114,11 @@ export const ANIMALS: AnimalInfo[] = [
       'Hoi Katrien. Wat is {woord} in het Nederlands?',
       'Oehoe, ik las {woord} in een boek. Wat is dat?',
       'Een wijze vraag: wat betekent {woord}?',
+    ],
+    askSom: [
+      'Oehoe! Een rekenvraag van Uil: {som}?',
+      'Oehoe, in mijn boek staat {som}. Wat is dat?',
+      'Kiekeboe! Weet jij hoeveel {som} is?',
     ],
     happy: [
       'Oehoe! Dat is helemaal goed.',
@@ -139,6 +156,11 @@ export const ANIMALS: AnimalInfo[] = [
       'Hup! Ik hoorde {woord}. Wat is dat?',
       'Hoi hoi! Ken jij {woord}?',
     ],
+    askSom: [
+      'Hop hop! Hoeveel is {som}?',
+      'Ik heb wortels geteld. Weet jij {som}?',
+      'Hoi Katrien! Wat is {som}?',
+    ],
     happy: [
       'Jaaa! Goed zo, Katrien!',
       'Hup hup hoera! Helemaal goed!',
@@ -175,6 +197,11 @@ export const ANIMALS: AnimalInfo[] = [
       'Kwaak kwaak, wat is {woord} eigenlijk?',
       'Ik hoorde {woord} bij de vijver. Wat is dat?',
     ],
+    askSom: [
+      'Kwaak! Hoeveel is {som}?',
+      'Ik ving vliegjes. Weet jij {som}?',
+      'Kwaak kwaak! Weet jij {som}?',
+    ],
     happy: [
       'Kwaak! Helemaal goed!',
       'Kwaak kwaak, wat goed van jou!',
@@ -210,6 +237,11 @@ export const ANIMALS: AnimalInfo[] = [
       'Hoi Katrien! Wat is {woord} in het Nederlands?',
       'Ollie hoorde {woord}. Wat is dat?',
       'Ollie wil het weten: wat betekent {woord}?',
+    ],
+    askSom: [
+      'Toet toet! Hoeveel is {som}?',
+      "Ollie telt pinda's. Weet jij {som}?",
+      'Ollie wil het weten: wat is {som}?',
     ],
     happy: [
       'Toeteroe! Goed zo!',
