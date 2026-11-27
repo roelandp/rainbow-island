@@ -4,6 +4,7 @@ import { goalDone, isAsleep, roundsToday } from '../game/day'
 import { growthBar, inventoryChip, paws, testCountdown, watchInsets } from './common'
 import { clock } from '../game/buildtime'
 import { el } from './dom'
+import { showNews } from './result'
 import { startRoaming } from './roam'
 import { catMover, onStageTap } from './move'
 
@@ -24,6 +25,9 @@ export function menuScreen(app: App): Screen {
   app.scene.setMood(tired ? 'sunset' : 'day')
   app.scene.catPose(asleep ? 'sleep' : 'idle')
   void app.scene.animalLeaves()
+  // A save from before the islands update (or land earned elsewhere) can bring new islands at once.
+  const earned = app.claimProgress()
+  const later: number[] = []
   app.syncIsland(true)
 
   const top = el(
@@ -67,6 +71,10 @@ export function menuScreen(app: App): Screen {
       lines.push(el('p.note.older', { text: `Andere toetsen: ${older.map((t) => t.title.replace(/:.*/, '')).join(', ')} (kies in Instellingen)` }))
     }
   }
+
+  const news = el('div.news')
+  lines.push(news)
+  showNews(app, news, earned, later)
 
   const vakSwitch = el(
     'div.vak-switch',
@@ -137,6 +145,7 @@ export function menuScreen(app: App): Screen {
     root,
     dispose: () => {
       disposed = true
+      later.forEach((t) => window.clearTimeout(t))
       window.clearTimeout(wakeTimer)
       mover.dispose()
       offTap()

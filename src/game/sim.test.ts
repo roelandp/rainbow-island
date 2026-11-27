@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { emptyIslands } from '../storage/schema'
+import { addNewIslands } from './islandflow'
+import { islandSteps, landPoints } from './islands'
 import familie from '../content/toetsen/engels_familie.json'
 import { parseToetsen } from '../content'
 import { WordEngine } from '../engine/engine'
@@ -227,5 +230,19 @@ describe('simulation: sprint before the test, 2, 3 and 4 rounds a day', () => {
   it('4 rounds a day: all seen by Tuesday, most learned by Wednesday evening', () => {
     expect(day(sims[4], '2026-10-06').seen).toBe(55)
     expect(day(sims[4], '2026-10-07').learned).toBeGreaterThanOrEqual(40)
+  })
+})
+
+describe('simulation: islands keep coming after every word and sum is learned', () => {
+  it('adds at least 2 islands after the first in 90 days of 2 rounds', () => {
+    let islands = emptyIslands()
+    const allWords = 55
+    const allFacts = 100
+    let rounds = 0
+    for (let day = 0; day < 90; day++) {
+      rounds += 2
+      islands = addNewIslands(islands, islandSteps(landPoints(allWords, allFacts, rounds))).islands
+    }
+    expect(islands.list.length).toBeGreaterThanOrEqual(3)
   })
 })

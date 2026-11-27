@@ -252,6 +252,15 @@ export class IslandScene {
     return p
   }
 
+  /** Other islands, far out in the water. Filled in by the travel work. */
+  setFarIslands(_islands: { w: number; d: number }[]): void {}
+
+  /** Travel to another island: the new size first, then `swap` for the data. */
+  async travel(_vehicle: 'boot' | 'vliegtuig' | 'motor', to: { w: number; d: number }, swap: () => void): Promise<void> {
+    await this.setIslandSize(to.w, to.d, false)
+    swap()
+  }
+
   setBlocks(blocks: PlacedBlock[]): void {
     this.blocks.set(
       blocks.filter((b) => this.island.contains(b.x, b.z)),

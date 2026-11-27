@@ -7,11 +7,13 @@ import { ANIMAL_IDS, type AnimalId } from './scene/animals'
 import { IslandScene, type BlockType } from './scene/scene'
 import { WordEngine } from './engine/engine'
 import { statusOf } from './engine/words'
-import { islandSize, sizeForStep } from './game/island'
+import { islandSizeAt, islandSteps, landPoints } from './game/islands'
+import { addNewIslands, newVehicles } from './game/islandflow'
+import { earnedVehicles } from './game/vehicles'
 import { turnTop } from './game/build'
 import { unlimited } from './game/buildtime'
 import { Store } from './storage/store'
-import { currentIsland, type Vak } from './storage/schema'
+import { currentIsland, type Vak, type VehicleId } from './storage/schema'
 import { TafelEngine } from './engine/tafels/engine'
 import { statusOf as factStatus } from './engine/tafels/facts'
 import { CatDresser, POSE_SPRITE } from './scene/dressup'
@@ -52,6 +54,8 @@ export type SceneApi = Pick<
   | 'tiles'
   | 'pause'
   | 'resume'
+  | 'setFarIslands'
+  | 'travel'
 >
 
 function nullScene(): SceneApi {
@@ -62,6 +66,8 @@ function nullScene(): SceneApi {
       if (key === 'pick') return () => null
       if (key === 'getZoom') return () => 1
       if (key === 'tiles') return () => ({ w: 4, d: 4, minX: -2, minZ: -2 })
+      // No scene: still arrive, so the save follows the trip.
+      if (key === 'travel') return (_v: unknown, _to: unknown, swap: () => void) => Promise.resolve().then(swap)
       return () => Promise.resolve()
     },
   })
@@ -365,11 +371,14 @@ export class App {
    * Returns true when it grew just now.
    */
   syncIsland(animate: boolean): boolean {
-    const current = islandSize(this.growTotal(), this.factTotals().auto).step
-    const seen = currentIsland(this.store.profile).seenStep
+    const p = this.store.profile
+    const index = p.islands.current
+    const current = islandSteps(this.landPointsNow())[index] ?? 0
+    const seen = currentIsland(p).seenStep
     const grew = animate && current > seen
-    const size = sizeForStep(grew ? current : seen)
+    const size = islandSizeAt(index, grew ? current : seen)
     void this.scene.setIslandSize(size.w, size.d, grew)
+    this.scene.setFarIslands(this.farIslands())
     if (grew) {
       this.store.update((pp) => {
         currentIsland(pp).seenStep = current
@@ -377,6 +386,71 @@ export class App {
     }
     this.pushPlaced()
     return grew
+  }
+
+  /** Rounds played since the islands update (schema 3). */
+  roundsSince(): number {
+    const p = this.store.profile
+    return Math.max(0, p.stats.rounds - p.islands.roundsBase)
+  }
+
+  daysSince(): number {
+    const p = this.store.profile
+    return Math.max(0, p.days.played - p.islands.daysBase)
+  }
+
+  /** All land earned: words (learned or almost), automated facts and every 10 rounds. */
+  landPointsNow(): number {
+    return landPoints(this.growTotal(), this.factTotals().auto, this.roundsSince())
+  }
+
+  /** The other islands, as sizes, for the far view. */
+  farIslands(): { w: number; d: number }[] {
+    const p = this.store.profile
+    return p.islands.list.flatMap((isl, i) => (i === p.islands.current ? [] : [islandSizeAt(i, isl.seenStep)]))
+  }
+
+  /** Stores new islands and vehicles that were earned. Returns what is new, for the show. */
+  claimProgress(): { islands: number[]; vehicles: VehicleId[] } {
+    const p = this.store.profile
+    const isl = addNewIslands(p.islands, islandSteps(this.landPointsNow()))
+    const veh = newVehicles(isl.islands, earnedVehicles(this.roundsSince(), this.daysSince()))
+    if (isl.added.length || veh.added.length) {
+      this.store.update((pp) => {
+        pp.islands = veh.islands
+      })
+      this.scene.setFarIslands(this.farIslands())
+    }
+    return { islands: isl.added, vehicles: veh.added }
+  }
+
+  private trip: Promise<void> | null = null
+
+  /** Travel to another island. One trip at a time; a second call joins the running one. */
+  travelTo(index: number, vehicle: VehicleId): Promise<void> {
+    if (this.trip !== null) return this.trip
+    const p = this.store.profile
+    if (index === p.islands.current || !p.islands.list[index] || !p.islands.vehicles.includes(vehicle)) return Promise.resolve()
+    const isl = p.islands.list[index]
+    const to = islandSizeAt(index, isl.seenStep)
+    const trip = this.scene
+      .travel(vehicle, to, () => {
+        this.store.update((pp) => {
+          pp.islands.current = index
+        })
+        this.pushPlaced()
+        this.scene.setFarIslands(this.farIslands())
+      })
+      .finally(() => {
+        this.trip = null
+        this.syncIsland(true)
+      })
+    this.trip = trip
+    return trip
+  }
+
+  get travelling(): boolean {
+    return this.trip !== null
   }
 
   pushPlaced(): void {

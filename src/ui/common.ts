@@ -2,7 +2,7 @@ import type { App } from '../app'
 import { itemInfo, type ItemId } from '../content/blocks'
 import { daysUntil } from '../content'
 import { ROUNDS_PER_DAY, roundsToday } from '../game/day'
-import { growthProgress } from '../game/island'
+import { growthInfo } from '../game/islands'
 import type { Inventory } from '../game/rewards'
 import { speak } from '../audio/speak'
 import { el } from './dom'
@@ -96,11 +96,15 @@ export function lootList(items: { id: ItemId; n: number }[]): HTMLElement {
 /** A bar towards the next strip of land, with what it takes in words or sums (whichever is being practised). */
 export function growthBar(app: App): HTMLElement {
   const facts = app.factTotals()
-  const { fill, toGo, factsToGo } = growthProgress(app.growTotal(), 0, facts.auto, facts.quick)
+  const { fill, wordsToGo, factsToGo, roundsToGo } = growthInfo(app.landPointsNow(), facts.quick, app.roundsSince())
+  const rounds = `${roundsToGo} ${roundsToGo === 1 ? 'ronde' : 'rondes'}`
+  // With more islands, only the newest one still grows: name it.
+  const list = app.store.profile.islands.list
+  const which = list.length > 1 ? list[list.length - 1].naam : 'het eiland'
   const label =
     app.vak === 'tafels'
-      ? `Nog ${factsToGo} ${factsToGo === 1 ? 'som' : 'sommen'} goed leren, dan groeit het eiland`
-      : `Nog ${toGo} ${toGo === 1 ? 'woord' : 'woorden'} goed leren, dan groeit het eiland`
+      ? `Nog ${factsToGo} ${factsToGo === 1 ? 'som' : 'sommen'} of ${rounds}, dan groeit ${which}`
+      : `Nog ${wordsToGo} ${wordsToGo === 1 ? 'woord' : 'woorden'} of ${rounds}, dan groeit ${which}`
   const sub =
     app.vak === 'tafels' && facts.quick > 0
       ? `${facts.quick} ${facts.quick === 1 ? 'som gaat' : 'sommen gaan'} al goed. Blijf oefenen, dan zitten ze er zo in!`
