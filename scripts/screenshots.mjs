@@ -611,6 +611,34 @@ function steps() {
       },
     },
     { name: 'eilanden-start', run: async (page) => { await sleep(300) } },
+    { name: 'reizen', run: async (page) => { await goTo(page, 'reizen'); await sleep(900) } },
+    {
+      name: 'reizen-locked',
+      run: async (page) => {
+        await profile(page, "p.islands.vehicles = ['boot']")
+        await goTo(page, 'reizen')
+        await sleep(700)
+      },
+    },
+    { name: 'eilanden-menu', run: async (page) => { await profile(page, "p.islands.vehicles = ['boot', 'vliegtuig', 'motor']"); await sleep(900) } },
+    {
+      name: 'nieuw-eiland',
+      run: async (page) => {
+        // Rounds since the update worth one more island: the result screen announces it.
+        await profile(page, 'p.islands.roundsBase = p.stats.rounds - 400; p.islands.vehicles = ["boot", "vliegtuig"]')
+        await goTo(page, 'result', { earned: ['gras'], seconds: 20, learned: [], weak: [], right: 9, total: 10 })
+        await sleep(2200)
+      },
+    },
+    {
+      name: 'islands-seed-again',
+      shots: false,
+      run: async (page) => {
+        await profile(page, "p.islands.roundsBase = p.stats.rounds; p.islands.list = p.islands.list.slice(0, 3); p.islands.vehicles = ['boot', 'vliegtuig', 'motor']; p.islands.current = 0")
+        await goTo(page, 'menu')
+        await sleep(800)
+      },
+    },
     ...['boot', 'vliegtuig', 'motor'].flatMap((vehicle, i) => [
       {
         name: `reis-${vehicle}`,

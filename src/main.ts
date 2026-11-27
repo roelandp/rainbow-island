@@ -1,5 +1,6 @@
 import './style.css'
 import { App } from './app'
+import { reizenScreen } from './ui/reizen'
 import { aankledenScreen } from './ui/aankleden'
 import { bouwenScreen } from './ui/bouwen'
 import { kaartScreen } from './ui/kaart'
@@ -108,6 +109,7 @@ function boot(): void {
   app.register('instellingen', instellingenScreen)
   app.register('bouwen', bouwenScreen)
   app.register('aankleden', aankledenScreen)
+  app.register('reizen', reizenScreen)
   app.go('menu')
   ;(window as unknown as { __app: App }).__app = app
 

@@ -69,6 +69,8 @@ export function resultScreen(app: App, payload?: unknown): Screen {
     fired = true
     const earned = app.claimProgress()
     showNews(app, news, earned, later)
+    // A new island is the one that grows now: refresh the bar.
+    if (earned.islands.length > 0) sheet.querySelector('.grow')?.replaceWith(growthBar(app))
     if (app.syncIsland(true)) {
       app.scene.burst('rainbow', 'cat')
       app.audio.play('grow')

@@ -83,11 +83,13 @@ export function menuScreen(app: App): Screen {
     el(`button${tafels ? '.on' : ''}`, { role: 'tab', 'aria-selected': String(tafels), onclick: () => switchTo('tafels') }, '✖️ Tafels'),
   )
 
+  const canTravel = p.islands.list.length >= 2
   const panel = el(
-    'div.menu-panel',
+    `div.menu-panel${canTravel ? '.six' : ''}`,
     {},
     el('button.btn.primary', { onclick: () => start() }, tafels ? '▶  Sommen oefenen' : '▶  Spelen'),
     el('button.btn', { onclick: () => app.go('bouwen') }, '🧱 Bouwen', app.buildUnlimited() ? null : el('span.time-badge', { text: clock(p.buildTime) })),
+    canTravel ? el('button.btn', { onclick: () => app.go('reizen') }, '🧭 Reizen') : null,
     el('button.btn', { onclick: () => app.go(tafels ? 'tafeltoets' : 'toets') }, '📝 Proeftoets'),
     el('button.btn', { onclick: () => app.go(tafels ? 'tafelkaart' : 'kaart') }, tafels ? '📈 Tafelkaart' : '🗺️ Woordenkaart'),
     el('button.btn', { onclick: () => app.go('aankleden') }, '👒 Aankleden'),

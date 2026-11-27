@@ -2224,3 +2224,83 @@ input {
 .toets-som .numpad {
   margin-top: 6px;
 }
+
+/* ---------- travel ---------- */
+
+.travel h2 {
+  margin: 4px 0 10px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.travel-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.travel-row.islands {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.travel-opt > span {
+  overflow-wrap: anywhere;
+}
+
+.travel-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 88px;
+  padding: 10px 8px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 4px 0 var(--line), 0 6px 18px var(--shadow);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.travel-opt small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-dim);
+}
+
+.travel-emoji {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.travel-opt.on {
+  background: linear-gradient(180deg, #ffe3f1, #fff);
+  box-shadow: 0 4px 0 #f19cc4, 0 6px 18px var(--shadow);
+  outline: 3px solid #f47fb4;
+}
+
+.travel-opt.locked {
+  opacity: 0.6;
+}
+
+.travel-opt.here {
+  opacity: 0.75;
+  background: #f4f1ff;
+}
+
+.travel-opt:disabled {
+  cursor: default;
+}
+
+@media (min-width: 700px) {
+  .menu-panel.six {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.news-line {
+  color: var(--ink);
+}
