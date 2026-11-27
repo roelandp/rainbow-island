@@ -1,4 +1,4 @@
-import { EMPTY_LOOK, capeById, hatById, type Look } from '../content/looks'
+import { EMPTY_LOOK, capeById, hatById, visibleHats, type Hat, type HatMount, type Look } from '../content/looks'
 import { ACCESSORY_ANCHOR_Y, ACCESSORY_ASPECT, ACCESSORY_HEAD_W } from './cat'
 import { DRAWN_HATS, paintCape, paintPattern } from './dressart'
 
@@ -16,6 +16,54 @@ interface Anchor {
   face: { x: number; y: number }
   faceRot: number
   neck?: { x: number; y: number; rot: number }
+  /** Where something held in the mouth hangs from. */
+  mouth?: { x: number; y: number }
+  /** The front paw that can hold a toy. */
+  paw?: { x: number; y: number; rot: number }
+}
+
+interface MountPoint {
+  x: number
+  y: number
+  rot: number
+}
+
+/** Where an item of this mount sits on a sprite, or null when the pose has no such place. */
+function mountPoint(a: Anchor, m: HatMount): MountPoint | null {
+  switch (m) {
+    case 'head':
+      return { ...a.head, rot: a.rot }
+    case 'face':
+    case 'over':
+      return { ...a.face, rot: a.faceRot }
+    case 'neck':
+      return a.neck ?? null
+    case 'mouth':
+      return a.mouth ? { ...a.mouth, rot: a.faceRot } : null
+    case 'paw':
+      return a.paw ?? null
+  }
+}
+
+const ALL_MOUNTS: HatMount[] = ['head', 'face', 'over', 'neck', 'mouth', 'paw']
+/** Drawing order: things behind first, the glass helmet last. */
+const MOUNT_ORDER: HatMount[] = ['neck', 'paw', 'mouth', 'face', 'head', 'over']
+
+function inMountOrder(ids: string[]): string[] {
+  return [...ids].sort((x, y) => MOUNT_ORDER.indexOf(hatById(x)?.mount ?? 'head') - MOUNT_ORDER.indexOf(hatById(y)?.mount ?? 'head'))
+}
+
+/**
+ * The 3D model has one camera-facing picture for all accessories, laid out around a
+ * virtual head: offsets from the top of the head, in head widths.
+ */
+const VIRTUAL_MOUNTS: Record<HatMount, { x: number; y: number }> = {
+  head: { x: 0, y: 0 },
+  face: { x: 0, y: 0.42 },
+  over: { x: 0, y: 0.42 },
+  mouth: { x: 0, y: 0.68 },
+  neck: { x: 0, y: 0.92 },
+  paw: { x: -0.3, y: 1.15 },
 }
 
 interface SpriteDef {
@@ -26,10 +74,10 @@ interface SpriteDef {
 }
 
 const SPRITES: Record<string, SpriteDef> = {
-  beg: { file: 'sprites/beg.webp', w: 460, h: 768, anchor: { headW: 0.72, rot: 0, head: { x: 0.52, y: 0.05 }, face: { x: 0.535, y: 0.29 }, faceRot: 0, neck: { x: 0.5, y: 0.45, rot: 0 } } },
-  jump: { file: 'sprites/jump.webp', w: 456, h: 768, anchor: { headW: 0.5, rot: 20, head: { x: 0.5, y: 0.07 }, face: { x: 0.435, y: 0.165 }, faceRot: 16, neck: { x: 0.6, y: 0.275, rot: 15 } } },
-  sleep: { file: 'sprites/sleep.webp', w: 782, h: 768, anchor: { headW: 0.52, rot: -22, head: { x: 0.27, y: 0.27 }, face: { x: 0.36, y: 0.545 }, faceRot: -22 } },
-  confetti: { file: 'sprites/confetti.webp', w: 534, h: 768, anchor: { headW: 0.58, rot: 18, head: { x: 0.54, y: 0.15 }, face: { x: 0.47, y: 0.285 }, faceRot: 18, neck: { x: 0.53, y: 0.43, rot: 10 } } },
+  beg: { file: 'sprites/beg.webp', w: 460, h: 768, anchor: { headW: 0.72, rot: 0, head: { x: 0.52, y: 0.05 }, face: { x: 0.535, y: 0.29 }, faceRot: 0, neck: { x: 0.5, y: 0.45, rot: 0 }, mouth: { x: 0.52, y: 0.355 }, paw: { x: 0.47, y: 0.53, rot: 0 } } },
+  jump: { file: 'sprites/jump.webp', w: 456, h: 768, anchor: { headW: 0.5, rot: 20, head: { x: 0.5, y: 0.07 }, face: { x: 0.435, y: 0.165 }, faceRot: 16, neck: { x: 0.6, y: 0.275, rot: 15 }, mouth: { x: 0.385, y: 0.215 }, paw: { x: 0.06, y: 0.11, rot: -20 } } },
+  sleep: { file: 'sprites/sleep.webp', w: 782, h: 768, anchor: { headW: 0.52, rot: -22, head: { x: 0.27, y: 0.27 }, face: { x: 0.36, y: 0.545 }, faceRot: -22, mouth: { x: 0.39, y: 0.62 }, paw: { x: 0.3, y: 0.7, rot: 0 } } },
+  confetti: { file: 'sprites/confetti.webp', w: 534, h: 768, anchor: { headW: 0.58, rot: 18, head: { x: 0.54, y: 0.15 }, face: { x: 0.47, y: 0.285 }, faceRot: 18, neck: { x: 0.53, y: 0.43, rot: 10 }, mouth: { x: 0.56, y: 0.36 }, paw: { x: 0.19, y: 0.29, rot: 0 } } },
 }
 
 /**
@@ -125,24 +173,13 @@ export class CatDresser {
     const ctx = canvas.getContext('2d')
     if (!ctx) return null
     const headW = width * ACCESSORY_HEAD_W
-    for (const id of this.current.hats) {
+    for (const id of inMountOrder(visibleHats(this.current.hats, ALL_MOUNTS))) {
       const hat = hatById(id)
       if (!hat) continue
+      const v = VIRTUAL_MOUNTS[hat.mount]
       ctx.save()
-      // The face sits a third of a head below the top of the head.
-      ctx.translate(width / 2, canvas.height * ACCESSORY_ANCHOR_Y + (hat.mount === 'face' ? headW * 0.42 : 0))
-      ctx.rotate((hat.rot * Math.PI) / 180)
-      ctx.translate(hat.dx * headW, hat.dy * headW)
-      const w = headW * hat.scale
-      if (hat.source === 'draw') {
-        DRAWN_HATS[hat.id]?.(ctx, w)
-      } else {
-        const img = this.hatImage(hat.id)
-        if (img) {
-          const h = (w * img.naturalHeight) / img.naturalWidth
-          ctx.drawImage(img, -w / 2, hat.mount === 'face' ? -h / 2 : -h * 0.82, w, h)
-        }
-      }
+      ctx.translate(width / 2 + v.x * headW, canvas.height * ACCESSORY_ANCHOR_Y + v.y * headW)
+      this.drawItem(ctx, hat, headW)
       ctx.restore()
     }
     return canvas
@@ -213,7 +250,8 @@ export class CatDresser {
     if (this.current.cape) this.applyCape(ctx, entry, this.current.cape)
     ctx.drawImage(entry.base, entry.padX, entry.padY, w, h)
     if (this.current.pattern) this.applyPattern(ctx, entry, this.current.pattern)
-    for (const hatId of this.current.hats) this.applyHat(ctx, entry, hatId)
+    const mounts = ALL_MOUNTS.filter((m) => mountPoint(entry.def.anchor, m) !== null)
+    for (const hatId of inMountOrder(visibleHats(this.current.hats, mounts))) this.applyHat(ctx, entry, hatId)
     entry.version++
   }
 
@@ -270,25 +308,31 @@ export class CatDresser {
     const hat = hatById(id)
     if (!hat) return
     const { w: sw, h: sh, anchor } = entry.def
-    const headW = anchor.headW * sw
-    const mount = hat.mount === 'face' ? anchor.face : anchor.head
+    const mount = mountPoint(anchor, hat.mount)
+    if (!mount) return
     ctx.save()
     ctx.translate(entry.padX + mount.x * sw, entry.padY + mount.y * sh)
-    const tilt = hat.mount === 'face' ? anchor.faceRot : anchor.rot
-    ctx.rotate(((tilt + hat.rot) * Math.PI) / 180)
+    ctx.rotate((mount.rot * Math.PI) / 180)
+    this.drawItem(ctx, hat, anchor.headW * sw)
+    ctx.restore()
+  }
+
+  /** Draws one item at the current origin (the mount point), sized to the head width. */
+  private drawItem(ctx: CanvasRenderingContext2D, hat: Hat, headW: number): void {
+    ctx.rotate((hat.rot * Math.PI) / 180)
     ctx.translate(hat.dx * headW, hat.dy * headW)
     const w = headW * hat.scale
     if (hat.source === 'draw') {
       DRAWN_HATS[hat.id]?.(ctx, w)
-    } else {
-      const img = this.hatImage(hat.id)
-      if (img) {
-        const h = (w * img.naturalHeight) / img.naturalWidth
-        ctx.drawImage(img, -w / 2, hat.mount === 'face' ? -h / 2 : -h * 0.82, w, h)
-      }
+      return
     }
-    ctx.restore()
+    const img = this.hatImage(hat.id)
+    if (!img) return
+    const h = (w * img.naturalHeight) / img.naturalWidth
+    const pivot = hat.pivot ?? (hat.mount === 'head' ? { x: 0.5, y: 0.82 } : { x: 0.5, y: 0.5 })
+    ctx.drawImage(img, -pivot.x * w, -pivot.y * h, w, h)
   }
+
 }
 
 /** Cuts the transparent margin off, so an `<img>` shows the kitten at full size. */

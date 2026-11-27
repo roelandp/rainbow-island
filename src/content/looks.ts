@@ -18,6 +18,8 @@ export interface LookProgress {
   rounds: number
   days: number
   fed: number
+  /** Days played since the islands update (schema 3), for things that are new since then. */
+  newDays: number
 }
 
 export interface Unlock {
@@ -25,7 +27,14 @@ export interface Unlock {
   at: number
 }
 
-export type HatMount = 'head' | 'face'
+/**
+ * Where an item sits: on top of the `head`, on the `face`, `over` the whole head (the
+ * helmet), round the `neck`, in her `mouth` or in her front `paw`.
+ */
+export type HatMount = 'head' | 'face' | 'over' | 'neck' | 'paw' | 'mouth'
+
+/** Only one item at a time on these. */
+const SINGLE: HatMount[] = ['neck', 'paw', 'mouth', 'over']
 
 export interface Hat {
   id: string
@@ -41,6 +50,8 @@ export interface Hat {
   dy: number
   /** Extra tilt in degrees on top of the head tilt. */
   rot: number
+  /** Point of the picture (fractions) that sits on the mount; the mouse hangs by its tail. */
+  pivot?: { x: number; y: number }
 }
 
 export const HATS: Hat[] = [
@@ -52,18 +63,19 @@ export const HATS: Hat[] = [
   { id: 'sterrenspeld', naam: 'Sterrenspeldje', source: 'draw', mount: 'head', unlock: { kind: 'rounds', at: 3 }, scale: 0.4, dx: 0.3, dy: 0.18, rot: 14 },
   { id: 'hartjesbril', naam: 'Hartjesbril', source: 'draw', mount: 'face', unlock: { kind: 'learned', at: 5 }, scale: 0.82, dx: 0, dy: 0, rot: 0 },
   { id: 'regenboogstrik', naam: 'Regenboogstrik', source: 'draw', mount: 'head', unlock: { kind: 'days', at: 3 }, scale: 0.44, dx: -0.36, dy: 0.02, rot: -20 },
+  { id: 'halsband', naam: 'Halsband', source: 'draw', mount: 'neck', unlock: { kind: 'newDays', at: 3 }, scale: 0.78, dx: 0, dy: 0, rot: 0 },
   { id: 'fish', naam: 'Visje', source: 'item', mount: 'head', unlock: { kind: 'fed', at: 3 }, scale: 0.9, dx: 0, dy: 0.05, rot: -10 },
-  { id: 'mouse-toy', naam: 'Speelmuis', source: 'item', mount: 'head', unlock: { kind: 'rounds', at: 5 }, scale: 0.72, dx: 0, dy: 0.06, rot: -6 },
+  { id: 'mouse-toy', naam: 'Speelmuis', source: 'item', mount: 'mouth', unlock: { kind: 'rounds', at: 5 }, scale: 0.5, dx: 0, dy: 0, rot: -75, pivot: { x: 0.97, y: 0.5 } },
   { id: 'bell', naam: 'Belletje', source: 'item', mount: 'head', unlock: { kind: 'learned', at: 8 }, scale: 0.34, dx: 0.04, dy: 0.06, rot: 0 },
-  { id: 'yarn', naam: 'Bolletje wol', source: 'item', mount: 'head', unlock: { kind: 'learned', at: 10 }, scale: 0.6, dx: 0, dy: 0.04, rot: 0 },
-  { id: 'ketting', naam: 'Ketting', source: 'draw', mount: 'head', unlock: { kind: 'days', at: 4 }, scale: 1.2, dx: 0, dy: 0.7, rot: 0 },
+  { id: 'yarn', naam: 'Bolletje wol', source: 'item', mount: 'paw', unlock: { kind: 'learned', at: 10 }, scale: 0.36, dx: 0, dy: 0.02, rot: 0 },
+  { id: 'ketting', naam: 'Ketting', source: 'draw', mount: 'neck', unlock: { kind: 'days', at: 4 }, scale: 0.78, dx: 0, dy: 0, rot: 0 },
   { id: 'tiara', naam: 'Prinsessenkroontje', source: 'draw', mount: 'head', unlock: { kind: 'rounds', at: 8 }, scale: 0.6, dx: 0, dy: 0.06, rot: 0 },
   { id: 'eenhoorn', naam: 'Eenhoornhoorn', source: 'draw', mount: 'head', unlock: { kind: 'days', at: 5 }, scale: 0.5, dx: 0, dy: 0.1, rot: 0 },
   { id: 'feather', naam: 'Veertje', source: 'item', mount: 'head', unlock: { kind: 'learned', at: 15 }, scale: 0.46, dx: 0.16, dy: 0.05, rot: 16 },
   { id: 'hogehoed', naam: 'Hoge hoed', source: 'draw', mount: 'head', unlock: { kind: 'learned', at: 20 }, scale: 0.82, dx: 0, dy: 0.02, rot: 0 },
   { id: 'lama', naam: 'Kleine lama', source: 'draw', mount: 'head', unlock: { kind: 'learned', at: 25 }, scale: 0.78, dx: 0, dy: 0.02, rot: 0 },
   { id: 'crown', naam: 'Kroontje', source: 'item', mount: 'head', unlock: { kind: 'learned', at: 35 }, scale: 0.66, dx: 0, dy: 0.05, rot: 0 },
-  { id: 'helmet', naam: 'Astronautenhelm', source: 'item', mount: 'head', unlock: { kind: 'learned', at: 50 }, scale: 0.74, dx: 0, dy: 0.07, rot: 0 },
+  { id: 'helmet', naam: 'Astronautenhelm', source: 'draw', mount: 'over', unlock: { kind: 'learned', at: 50 }, scale: 1.32, dx: 0, dy: -0.12, rot: 0 },
 ]
 
 export interface CapeColor {
@@ -125,6 +137,8 @@ export function lockedText(u: Unlock): string {
       return `na ${u.at} dagen spelen`
     case 'fed':
       return `na ${u.at} vissnoepjes`
+    case 'newDays':
+      return `na ${u.at} dagen spelen`
   }
 }
 
@@ -141,4 +155,34 @@ export function sanitiseLook(look: Look, p: LookProgress): Look {
     cape: cape && unlocked(cape.unlock, p) ? cape.id : null,
     pattern: pattern && unlocked(pattern.unlock, p) ? pattern.id : null,
   }
+}
+
+/**
+ * Puts an item on or takes it off. On the neck, in the mouth and in the paw only one
+ * item fits; the helmet goes over the head, so it and the head items exclude each other.
+ * Face items (glasses, bow tie) stay on: they are under the glass.
+ */
+export function toggleItem(look: Look, id: string): Look {
+  const item = hatById(id)
+  if (look.hats.includes(id)) return { ...look, hats: look.hats.filter((x) => x !== id) }
+  if (!item) return look
+  const keep = look.hats.filter((x) => {
+    const other = hatById(x)
+    if (!other) return true
+    if (SINGLE.includes(item.mount) && other.mount === item.mount) return false
+    if (item.mount === 'over' && other.mount === 'head') return false
+    if (item.mount === 'head' && other.mount === 'over') return false
+    return true
+  })
+  return { ...look, hats: [...keep, id] }
+}
+
+/** What is drawn on a pose: head items hide under the helmet, items without a place on this pose are left out. */
+export function visibleHats(hats: string[], available: HatMount[]): string[] {
+  const helmet = hats.some((id) => hatById(id)?.mount === 'over')
+  return hats.filter((id) => {
+    const h = hatById(id)
+    if (!h || !available.includes(h.mount)) return false
+    return !(helmet && h.mount === 'head')
+  })
 }

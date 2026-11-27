@@ -582,6 +582,64 @@ function steps() {
         await page.evaluate(() => window.__app.applyLook())
       },
     },
+    ...[
+      ['aankleden-helm', ['helmet', 'zonnebril']],
+      ['aankleden-ketting', ['ketting', 'crown']],
+      ['aankleden-halsband', ['halsband', 'bow']],
+      ['aankleden-wol-muis', ['yarn', 'mouse-toy']],
+    ].flatMap(([name, hats]) => [
+      {
+        name,
+        run: async (page) => {
+          // Everything unlocked, so the outfit is not sanitised away.
+          await page.evaluate(() => (window.__app.lookProgress = () => ({ learned: 99, rounds: 99, days: 99, fed: 99, newDays: 99 })))
+          await profile(page, `p.look = { hats: ${JSON.stringify(hats)}, pattern: null, cape: null }`)
+          await page.evaluate(() => window.__app.applyLook())
+          await goTo(page, 'aankleden')
+          await sleep(1200)
+          // All four poses next to each other, on top of the screen.
+          await page.evaluate(async () => {
+            const d = window.__app.dresser
+            const poses = ['beg', 'jump', 'sleep', 'confetti']
+            for (let i = 0; i < 20 && poses.some((p) => !d.dataUrl(p)); i++) await new Promise((r) => setTimeout(r, 150))
+            await new Promise((r) => setTimeout(r, 400))
+            const strip = document.createElement('div')
+            strip.id = 'pose-strip'
+            strip.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:34%;display:flex;gap:6px;justify-content:center;align-items:flex-end;background:#cfe9ff;z-index:999;padding:6px'
+            for (const p of poses) {
+              const img = document.createElement('img')
+              img.src = d.dataUrl(p) ?? ''
+              img.style.cssText = 'max-height:100%;max-width:24%;object-fit:contain'
+              strip.appendChild(img)
+            }
+            document.body.appendChild(strip)
+          })
+          await sleep(500)
+        },
+      },
+      {
+        name: `${name}-3d`,
+        shots: false,
+        run: async (page, ctx) => {
+          await page.evaluate(() => document.getElementById('pose-strip')?.remove())
+          await goTo(page, 'menu')
+          await sleep(2000)
+          await page.evaluate(() => window.__app.scene.setZoom(3))
+          await sleep(1500)
+          const box = await page.evaluate(() => {
+            const s = window.__app.stage.getBoundingClientRect()
+            const c = window.__app.scene.catScreenPos()
+            return { x: s.left + c.x, y: s.top + c.y }
+          })
+          const vw = page.viewportSize()
+          const w = Math.min(360, vw.width)
+          const h = Math.min(420, vw.height)
+          await ctx.shot(`${name}-3d`, { x: Math.max(0, Math.min(vw.width - w, box.x - w / 2)), y: Math.max(0, Math.min(vw.height - h, box.y - h * 0.6)), width: w, height: h })
+          await page.evaluate(() => window.__app.scene.setZoom(1))
+        },
+      },
+    ]),
+    { name: 'aankleden-reset', shots: false, run: async (page) => { await profile(page, 'p.look = { hats: [], pattern: null, cape: null }'); await page.evaluate(() => window.__app.applyLook()) } },
     {
       name: 'ollie-visit',
       run: async (page) => {

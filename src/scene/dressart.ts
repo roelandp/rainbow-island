@@ -254,31 +254,138 @@ export function paintCape(ctx: CanvasRenderingContext2D, color: string, w: numbe
 }
 
 
+/** A string of pastel pearls lying round the neck, with a little heart in front. Origin: the front of the neck. */
 const ketting: HatPainter = (ctx, w) => {
-  // A thick gold chain with a big dollar sign or medallion.
-  ctx.strokeStyle = '#f1c40f'; // Gold
-  ctx.lineWidth = w * 0.08;
-  ctx.lineCap = 'round';
-  
-  // The chain hangs down
-  ctx.beginPath();
-  ctx.arc(0, w * 0.1, w * 0.6, 0, Math.PI, false);
-  ctx.stroke();
+  const n = 13
+  const r = w * 0.055
+  const colors = ['#fff5fb', '#ffd6ea', '#e9dcff', '#d8f1ff']
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1)
+    const a = Math.PI * (0.12 + 0.76 * t)
+    const x = -Math.cos(a) * w * 0.5
+    const y = Math.sin(a) * w * 0.2 - w * 0.08
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r)
+    g.addColorStop(0, '#ffffff')
+    g.addColorStop(1, colors[i % colors.length])
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(150, 110, 140, 0.35)'
+    ctx.lineWidth = Math.max(1, w * 0.008)
+    ctx.stroke()
+  }
+  heart(ctx, 0, w * 0.17, w * 0.09, '#ff7fb0')
+}
 
-  // Medallion
-  ctx.fillStyle = '#f39c12';
-  ctx.beginPath();
-  ctx.arc(0, w * 0.7, w * 0.3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#e67e22';
-  ctx.lineWidth = w * 0.03;
-  ctx.stroke();
+/** A soft pink collar with a gold heart tag. Origin: the front of the neck. */
+const halsband: HatPainter = (ctx, w) => {
+  ctx.save()
+  ctx.lineCap = 'round'
+  ctx.strokeStyle = '#d9578f'
+  ctx.lineWidth = w * 0.13
+  ctx.beginPath()
+  ctx.ellipse(0, -w * 0.1, w * 0.5, w * 0.2, 0, Math.PI * 0.1, Math.PI * 0.9)
+  ctx.stroke()
+  ctx.strokeStyle = '#f79ac0'
+  ctx.lineWidth = w * 0.09
+  ctx.stroke()
+  // little white dots on the band
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
+  for (let i = 1; i < 8; i++) {
+    const a = Math.PI * (0.1 + 0.8 * (i / 8))
+    ctx.beginPath()
+    ctx.arc(Math.cos(a) * w * 0.5, -w * 0.1 + Math.sin(a) * w * 0.2, w * 0.016, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  // ring and tag
+  ctx.strokeStyle = '#e0b43a'
+  ctx.lineWidth = w * 0.025
+  ctx.beginPath()
+  ctx.arc(0, w * 0.13, w * 0.035, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.restore()
+  heart(ctx, 0, w * 0.22, w * 0.1, '#f5c84c')
+}
 
-  // A star or gem inside the medallion
-  ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.arc(0, w * 0.7, w * 0.1, 0, Math.PI * 2);
-  ctx.fill();
+/** A round glass bubble over the whole head, a white rim at the bottom, a small antenna. Origin: the centre. */
+const helmet: HatPainter = (ctx, w) => {
+  const r = w / 2
+  ctx.save()
+  // glass
+  const glass = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r)
+  glass.addColorStop(0, 'rgba(255, 255, 255, 0.28)')
+  glass.addColorStop(0.75, 'rgba(190, 225, 255, 0.16)')
+  glass.addColorStop(1, 'rgba(150, 200, 255, 0.42)')
+  ctx.fillStyle = glass
+  ctx.beginPath()
+  ctx.arc(0, 0, r, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'
+  ctx.lineWidth = w * 0.025
+  ctx.stroke()
+  // shine
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'
+  ctx.lineWidth = w * 0.035
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  ctx.arc(0, 0, r * 0.82, Math.PI * 1.08, Math.PI * 1.38)
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.arc(-r * 0.52, -r * 0.22, w * 0.02, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'
+  ctx.fill()
+  // rim
+  ctx.fillStyle = '#f4f6fb'
+  ctx.strokeStyle = '#c9cfdc'
+  ctx.lineWidth = w * 0.012
+  roundRectPath(ctx, -r * 0.78, r * 0.72, r * 1.56, r * 0.32, r * 0.14)
+  ctx.fill()
+  ctx.stroke()
+  ctx.fillStyle = '#8fa3c7'
+  for (const x of [-0.42, -0.28, 0.28, 0.42]) {
+    ctx.beginPath()
+    ctx.arc(x * r, r * 0.88, w * 0.016, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  // antenna
+  ctx.strokeStyle = '#c9cfdc'
+  ctx.lineWidth = w * 0.02
+  ctx.beginPath()
+  ctx.moveTo(r * 0.5, -r * 0.86)
+  ctx.lineTo(r * 0.62, -r * 1.12)
+  ctx.stroke()
+  ctx.fillStyle = '#ff7fb0'
+  ctx.beginPath()
+  ctx.arc(r * 0.62, -r * 1.14, w * 0.035, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.restore()
+}
+
+function heart(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, color: string): void {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.moveTo(0, s * 0.35)
+  ctx.bezierCurveTo(-s * 1.1, -s * 0.35, -s * 0.45, -s * 1.05, 0, -s * 0.45)
+  ctx.bezierCurveTo(s * 0.45, -s * 1.05, s * 1.1, -s * 0.35, 0, s * 0.35)
+  ctx.fill()
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'
+  ctx.beginPath()
+  ctx.arc(-s * 0.3, -s * 0.35, s * 0.12, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.restore()
+}
+
+function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
 }
 
 const RAINBOW = ['#ff8fa3', '#ffb36b', '#ffe27a', '#8fe3a1', '#8fc8ff', '#c3a2ff']
@@ -495,6 +602,8 @@ export const DRAWN_HATS: Record<string, HatPainter> = {
   zonnebril,
   lama,
   ketting,
+  halsband,
+  helmet,
   tiara,
   eenhoorn,
   bloemenkrans,

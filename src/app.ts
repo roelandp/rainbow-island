@@ -471,7 +471,7 @@ export class App {
   lookProgress(): LookProgress {
     const p = this.store.profile
     // Automated facts count for outfits too: two facts weigh as one word.
-    return { learned: this.learnedTotal() + Math.floor(this.factTotals().auto / 2), rounds: p.stats.rounds, days: p.days.played, fed: p.stats.fed }
+    return { learned: this.learnedTotal() + Math.floor(this.factTotals().auto / 2), rounds: p.stats.rounds, days: p.days.played, fed: p.stats.fed, newDays: this.daysSince() }
   }
 
   /** Applies the stored outfit (minus anything not unlocked) to the scene. */

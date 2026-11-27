@@ -1,5 +1,5 @@
 import type { App, Screen } from '../app'
-import { CAPES, HATS, lockedText, unlocked, type Look, type Unlock } from '../content/looks'
+import { CAPES, HATS, lockedText, toggleItem, unlocked, type Hat, type HatMount, type Look, type Unlock } from '../content/looks'
 import { el } from './dom'
 
 /** Dress Katrien up with what she earned: hats and other things for her head, and a cape. */
@@ -32,16 +32,29 @@ export function aankledenScreen(app: App): Screen {
     )
   }
 
+  function itemPanel(title: string, mounts: HatMount[], tip?: string): HTMLElement {
+    const items = HATS.filter((h: Hat) => mounts.includes(h.mount))
+    return el(
+      'div.card.panel',
+      {},
+      el('h2', { text: title }),
+      tip ? el('p.tiny', { text: tip }) : null,
+      el('div.dress-row', {}, ...items.map((h) =>
+        chip(h.naam, look.hats.includes(h.id), h.unlock, () => {
+          look = toggleItem(look, h.id)
+          save()
+        }),
+      )),
+    )
+  }
+
   function render(): void {
     const url = app.dresser.dataUrl('beg')
     if (url) preview.src = url
     const panels: (HTMLElement | null)[] = [
-      el('div.card.panel', {}, el('h2', { text: 'Voor op haar kop' }), el('p.tiny', { text: 'Je mag er meer kiezen.' }), el('div.dress-row', {}, ...HATS.map((h) =>
-        chip(h.naam, look.hats.includes(h.id), h.unlock, () => {
-          look = { ...look, hats: look.hats.includes(h.id) ? look.hats.filter((x) => x !== h.id) : [...look.hats, h.id] }
-          save()
-        }),
-      ))),
+      itemPanel('Op haar kop', ['head', 'face', 'over'], 'Je mag er meer kiezen.'),
+      itemPanel('Om haar nek', ['neck']),
+      itemPanel('In haar bek en pootje', ['mouth', 'paw']),
       app.is3d ? null : el('div.card.panel', {}, el('h2', { text: 'Cape' }), el('div.dress-row', {},
         chip('Geen', look.cape === null, { kind: 'rounds', at: 0 }, () => {
           look = { ...look, cape: null }

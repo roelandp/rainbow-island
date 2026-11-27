@@ -42,8 +42,9 @@ export interface CatAvatar {
  * Accessory canvas layout, shared with dressup.ts: the canvas is ASPECT times as tall as it
  * is wide, the head top sits at (0.5, ANCHOR_Y) of it and the head is HEAD_W of its width.
  */
-export const ACCESSORY_ASPECT = 1.25
-export const ACCESSORY_ANCHOR_Y = 0.48
+export const ACCESSORY_ASPECT = 1.9
+/** Same room above the head as before (0.48 of 1.25), more below it for the neck, mouth and paw. */
+export const ACCESSORY_ANCHOR_Y = 0.316
 export const ACCESSORY_HEAD_W = 0.5
 const _acc = new THREE.Vector3()
 
