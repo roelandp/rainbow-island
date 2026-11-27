@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { TafelEngine } from '../engine/tafels/engine'
 import { buildFacts, makeFact } from '../engine/tafels/facts'
 import { makeRng } from '../engine/rng'
-import { migrate } from '../storage/schema'
+import { SCHEMA_VERSION, migrate } from '../storage/schema'
 import { pickTestFacts } from '../ui/tafeltoets'
 import { daySeries, secondsText, speedChange, tableCounts } from './tafelstats'
 
@@ -55,7 +55,7 @@ describe('storage', () => {
   it('gives a version 1 save empty tafels with every table', () => {
     const save = migrate({ schemaVersion: 1, activeProfile: 'viggo', profiles: { viggo: { words: {} } } })
     const p = save.profiles.viggo
-    expect(save.schemaVersion).toBe(2)
+    expect(save.schemaVersion).toBe(SCHEMA_VERSION)
     expect(p.tafels.tables).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     expect(p.tafels.engine.states).toEqual({})
     expect(p.settings.vak).toBe('woorden')

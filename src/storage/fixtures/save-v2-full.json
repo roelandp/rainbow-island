@@ -1,0 +1,2923 @@
+{
+ "schemaVersion": 2,
+ "activeProfile": "wyne",
+ "profiles": {
+  "wyne": {
+   "naam": "Wyne",
+   "words": {
+    "engels_familie": {
+     "family": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000000,
+      "lastSeen": 1763900000000,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "family tree": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000001,
+      "lastSeen": 1763900000001,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "brother": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000002,
+      "lastSeen": 1763900000002,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "sister": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000003,
+      "lastSeen": 1763900000003,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "mum / mother": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000004,
+      "lastSeen": 1763900000004,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "dad / father": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000005,
+      "lastSeen": 1763900000005,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "wife": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000006,
+      "lastSeen": 1763900000006,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "husband": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000007,
+      "lastSeen": 1763900000007,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "son": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000008,
+      "lastSeen": 1763900000008,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "daughter": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000009,
+      "lastSeen": 1763900000009,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "aunt": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000010,
+      "lastSeen": 1763900000010,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "uncle": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000011,
+      "lastSeen": 1763900000011,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "cousin": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000012,
+      "lastSeen": 1763900000012,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "grandma / grandmother": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000013,
+      "lastSeen": 1763900000013,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "grandpa / grandfather": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000014,
+      "lastSeen": 1763900000014,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "parents": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000015,
+      "lastSeen": 1763900000015,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "children": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000016,
+      "lastSeen": 1763900000016,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "people": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000017,
+      "lastSeen": 1763900000017,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "young": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000018,
+      "lastSeen": 1763900000018,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "tall": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000019,
+      "lastSeen": 1763900000019,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "short hair": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000020,
+      "lastSeen": 1763900000020,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "teacher": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000021,
+      "lastSeen": 1763900000021,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "job": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000022,
+      "lastSeen": 1763900000022,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "swimming pool": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000023,
+      "lastSeen": 1763900000023,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "school": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000024,
+      "lastSeen": 1763900000024,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "skate": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000025,
+      "lastSeen": 1763900000025,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "read": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000026,
+      "lastSeen": 1763900000026,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "book": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000027,
+      "lastSeen": 1763900000027,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "magazine": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000028,
+      "lastSeen": 1763900000028,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "watch TV": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000029,
+      "lastSeen": 1763900000029,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "play": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000030,
+      "lastSeen": 1763900000030,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "together": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000031,
+      "lastSeen": 1763900000031,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "often": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000032,
+      "lastSeen": 1763900000032,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my family.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000033,
+      "lastSeen": 1763900000033,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my family tree.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000034,
+      "lastSeen": 1763900000034,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my brother.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000035,
+      "lastSeen": 1763900000035,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my sister.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000036,
+      "lastSeen": 1763900000036,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my mum.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000037,
+      "lastSeen": 1763900000037,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my dad.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000038,
+      "lastSeen": 1763900000038,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "His name is …": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000039,
+      "lastSeen": 1763900000039,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "Her name is …": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000040,
+      "lastSeen": 1763900000040,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "He is eight years old.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000041,
+      "lastSeen": 1763900000041,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "She is nine years old.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000042,
+      "lastSeen": 1763900000042,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "He is very tall.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000043,
+      "lastSeen": 1763900000043,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "She has short hair.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000044,
+      "lastSeen": 1763900000044,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my aunt.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000045,
+      "lastSeen": 1763900000045,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "This is my uncle.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000046,
+      "lastSeen": 1763900000046,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "They are my cousins.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000047,
+      "lastSeen": 1763900000047,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "She is a teacher.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000048,
+      "lastSeen": 1763900000048,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "He works in a swimming pool.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000049,
+      "lastSeen": 1763900000049,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "We often play together.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000050,
+      "lastSeen": 1763900000050,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "I love my family.": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000051,
+      "lastSeen": 1763900000051,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "Who is this?": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000052,
+      "lastSeen": 1763900000052,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "Who is he?": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000053,
+      "lastSeen": 1763900000053,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     },
+     "Who is she?": {
+      "seen": 6,
+      "correct": 5,
+      "wrong": 1,
+      "box": 5,
+      "dueAt": 1764000000054,
+      "lastSeen": 1763900000054,
+      "right": {
+       "recognize": 0,
+       "reverse": 5,
+       "sentence": 0,
+       "type": 0
+      },
+      "typedClean": 0,
+      "streak": 2,
+      "wrongStreak": 0,
+      "retryIn": -1,
+      "last": null,
+      "dirClean": {
+       "recognize": 0,
+       "reverse": 3
+      },
+      "dirAt": {
+       "recognize": 0,
+       "reverse": 0
+      }
+     }
+    }
+   },
+   "tafels": {
+    "engine": {
+     "states": {
+      "1x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "1x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "2x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "3x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "4x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "5x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "6x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "7x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "8x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "9x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x1": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x2": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x3": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x4": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x5": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x6": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x7": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x8": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x9": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      },
+      "10x10": {
+       "seen": 8,
+       "correct": 7,
+       "wrong": 0,
+       "hints": 0,
+       "rtEma": 1.8,
+       "streakFast": 0,
+       "fastDays": [],
+       "lastSeen": 0,
+       "last": null,
+       "recent": [],
+       "log": []
+      }
+     },
+     "queue": [],
+     "turn": 412,
+     "lastKey": null,
+     "lastPairKey": null,
+     "daily": {}
+    },
+    "tables": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "tests": [],
+    "tablesDone": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "island": {
+    "blocks": [
+     {
+      "x": 0,
+      "z": 0,
+      "y": 0,
+      "type": "gras"
+     },
+     {
+      "x": 1,
+      "z": 0,
+      "y": 0,
+      "type": "gras"
+     },
+     {
+      "x": 1,
+      "z": 0,
+      "y": 1,
+      "type": "gras"
+     },
+     {
+      "x": -1,
+      "z": 1,
+      "y": 0,
+      "type": "mand",
+      "rot": 2
+     },
+     {
+      "x": 2,
+      "z": -1,
+      "y": 0,
+      "type": "vuurtoren"
+     }
+    ],
+    "seenStep": 18,
+    "lighthouses": [
+     "engels_familie",
+     "tafels"
+    ]
+   },
+   "inventory": {
+    "gras": 12,
+    "vis": 3,
+    "mand": 1
+   },
+   "look": {
+    "hats": [
+     "helmet",
+     "crown",
+     "yarn",
+     "ketting"
+    ],
+    "pattern": null,
+    "cape": "roze"
+   },
+   "days": {
+    "played": 21,
+    "lastDay": "2026-11-26",
+    "lastAt": 1764180000000,
+    "roundsToday": 2
+   },
+   "tests": [
+    {
+     "at": 1759900000000,
+     "toets": "engels_familie",
+     "total": 20,
+     "correct": 18,
+     "grade": 9.1,
+     "wrong": [
+      {
+       "word": "family",
+       "answer": "vader"
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "toets": "engels_familie",
+    "sound": true,
+    "speak": false,
+    "vak": "tafels"
+   },
+   "stats": {
+    "rounds": 64,
+    "fed": 9,
+    "answers": 700
+   },
+   "buildTime": 210,
+   "extensionUsed": true
+  }
+ }
+}

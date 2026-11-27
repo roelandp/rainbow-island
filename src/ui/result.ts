@@ -12,10 +12,10 @@ import type { RoundResult } from './round'
 export function checkLighthouse(app: App): boolean {
   const toets = app.toets
   const p = app.store.profile
-  if (p.island.lighthouses.includes(toets.id)) return false
+  if (p.islands.list[0].lighthouses.includes(toets.id)) return false
   if (!earnsLighthouse(app.learnedIn(toets), toets.questions.length)) return false
   app.store.update((pp) => {
-    pp.island.lighthouses.push(toets.id)
+    pp.islands.list[0].lighthouses.push(toets.id)
     pp.inventory = addItems(pp.inventory, ['vuurtoren'])
   })
   return true

@@ -108,14 +108,14 @@ describe('storage', () => {
     const save = emptySave()
     save.profiles.wyne.words.toets_8_oktober = { 'de dialoog': { ...emptyState(), seen: 3, box: 2 } }
     save.profiles.wyne.inventory = { gras: 3 }
-    save.profiles.wyne.island.blocks = [{ x: 1, z: 0, y: 0, type: 'gras' }]
+    save.profiles.wyne.islands.list[0].blocks = [{ x: 1, z: 0, y: 0, type: 'gras' }]
     const raw = JSON.parse(JSON.stringify(save))
     raw.profiles.wyne.inventory.raket = 9
-    raw.profiles.wyne.island.blocks.push({ x: 0, z: 0, y: 0, type: 'raket' })
+    raw.profiles.wyne.islands.list[0].blocks.push({ x: 0, z: 0, y: 0, type: 'raket' })
     const back = migrate(raw)
     expect(back.profiles.wyne.words.toets_8_oktober['de dialoog'].box).toBe(2)
     expect(back.profiles.wyne.inventory).toEqual({ gras: 3 })
-    expect(back.profiles.wyne.island.blocks).toHaveLength(1)
+    expect(back.profiles.wyne.islands.list[0].blocks).toHaveLength(1)
   })
 })
 

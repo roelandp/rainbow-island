@@ -1,3 +1,4 @@
+import { currentIsland } from '../storage/schema'
 import type { App, Screen } from '../app'
 import { ITEMS, itemInfo, type ItemId } from '../content/blocks'
 import { canPlace, place, removeTop, type PlaceError } from '../game/build'
@@ -123,10 +124,10 @@ export function bouwenScreen(app: App): Screen {
     const p = app.store.profile
     const tiles = app.scene.tiles()
     if (tool === 'gum') {
-      const r = removeTop(p.island.blocks, hit.x, hit.z)
+      const r = removeTop(currentIsland(p).blocks, hit.x, hit.z)
       if (!r) return
       app.store.update((pp) => {
-        pp.island.blocks = r.blocks
+        currentIsland(pp).blocks = r.blocks
         pp.inventory = addItems(pp.inventory, [r.removed])
       })
       app.audio.play('remove')
@@ -134,7 +135,7 @@ export function bouwenScreen(app: App): Screen {
       render()
       return
     }
-    const err = canPlace(p.island.blocks, tiles, hit.x, hit.z, tool)
+    const err = canPlace(currentIsland(p).blocks, tiles, hit.x, hit.z, tool)
     // Tapping furniture turns it, whatever is selected.
     if (err === 'bovenop-meubel' && app.turnFurnitureAt(hit.x, hit.z)) return
     if (err) {
@@ -142,11 +143,11 @@ export function bouwenScreen(app: App): Screen {
       return
     }
     const inv = takeItem(p.inventory, tool)
-    const blocks = place(p.island.blocks, tiles, hit.x, hit.z, tool)
+    const blocks = place(currentIsland(p).blocks, tiles, hit.x, hit.z, tool)
     if (!inv || !blocks) return
     app.store.update((pp) => {
       pp.inventory = inv
-      pp.island.blocks = blocks
+      currentIsland(pp).blocks = blocks
     })
     app.audio.play('place')
     app.pushPlaced()

@@ -11,7 +11,7 @@ import { islandSize, sizeForStep } from './game/island'
 import { turnTop } from './game/build'
 import { unlimited } from './game/buildtime'
 import { Store } from './storage/store'
-import type { Vak } from './storage/schema'
+import { currentIsland, type Vak } from './storage/schema'
 import { TafelEngine } from './engine/tafels/engine'
 import { statusOf as factStatus } from './engine/tafels/facts'
 import { CatDresser, POSE_SPRITE } from './scene/dressup'
@@ -340,7 +340,7 @@ export class App {
     const engine = new TafelEngine({ snapshot: this.store.profile.tafels.engine })
     const done = new Set(this.store.profile.tafels.tablesDone)
     const fresh = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((t) => !done.has(t) && engine.tableDone(t))
-    const all = fresh.length > 0 && done.size + fresh.length === 10 && !this.store.profile.island.lighthouses.includes('tafels')
+    const all = fresh.length > 0 && done.size + fresh.length === 10 && !this.store.profile.islands.list[0].lighthouses.includes('tafels')
     if (fresh.length === 0) return { tables: [], lighthouse: false }
     const gifts = FURNITURE.filter((f) => f.id !== 'vuurtoren')
     this.store.update((p) => {
@@ -349,7 +349,7 @@ export class App {
       for (const t of fresh) items.push(gifts[(t - 1) % gifts.length].id, 'vis', 'vis', 'vis')
       if (all) {
         items.push('vuurtoren')
-        p.island.lighthouses.push('tafels')
+        p.islands.list[0].lighthouses.push('tafels')
       }
       p.inventory = addItems(p.inventory, items)
     })
@@ -366,13 +366,13 @@ export class App {
    */
   syncIsland(animate: boolean): boolean {
     const current = islandSize(this.growTotal(), this.factTotals().auto).step
-    const seen = this.store.profile.island.seenStep
+    const seen = currentIsland(this.store.profile).seenStep
     const grew = animate && current > seen
     const size = sizeForStep(grew ? current : seen)
     void this.scene.setIslandSize(size.w, size.d, grew)
     if (grew) {
       this.store.update((pp) => {
-        pp.island.seenStep = current
+        currentIsland(pp).seenStep = current
       })
     }
     this.pushPlaced()
@@ -380,7 +380,7 @@ export class App {
   }
 
   pushPlaced(): void {
-    const placed = this.store.profile.island.blocks
+    const placed = currentIsland(this.store.profile).blocks
     const blocks = placed.filter((b) => itemInfo(b.type)?.kind === 'block').map((b) => ({ x: b.x, z: b.z, y: b.y, type: b.type as BlockType }))
     const props = placed.filter((b) => itemInfo(b.type)?.kind === 'furniture').map((b) => ({ x: b.x, z: b.z, y: b.y, type: b.type, rot: b.rot ?? 0 }))
     this.scene.setBlocks(blocks)
@@ -427,10 +427,10 @@ export class App {
 
   /** Turns the furniture on top of a tile a quarter. Returns false when there is none. */
   turnFurnitureAt(x: number, z: number): boolean {
-    const turned = turnTop(this.store.profile.island.blocks, x, z)
+    const turned = turnTop(currentIsland(this.store.profile).blocks, x, z)
     if (!turned) return false
     this.store.update((p) => {
-      p.island.blocks = turned
+      currentIsland(p).blocks = turned
     })
     this.audio.play('place')
     this.pushPlaced()

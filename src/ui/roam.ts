@@ -1,3 +1,4 @@
+import { currentIsland } from '../storage/schema'
 import type { App } from '../app'
 import { findItem } from '../game/build'
 import { goalDone } from '../game/day'
@@ -25,7 +26,7 @@ export function startRoaming(app: App, opts: { tiredSleep?: boolean } = {}): () 
     }
     busy = true
     try {
-      const blocks = app.store.profile.island.blocks
+      const blocks = currentIsland(app.store.profile).blocks
       const t = app.scene.tiles()
       const tired = goalDone(app.store.profile.days, Date.now())
       const basket = findItem(blocks, 'mand')

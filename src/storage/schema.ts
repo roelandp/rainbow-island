@@ -8,8 +8,8 @@ import { emptyTafelSnapshot, type DayStat, type TafelSnapshot } from '../engine/
 import { ALL_TABLES, reviveFactState } from '../engine/tafels/facts'
 
 export const STORAGE_KEY = 'rainbow-island.v1'
-/** 2: tafels (multiplication facts) next to the words. */
-export const SCHEMA_VERSION = 2
+/** 2: tafels (multiplication facts) next to the words. 3: many islands and vehicles. */
+export const SCHEMA_VERSION = 3
 
 /** What the game practises: words for the school test, or the times tables. */
 export type Vak = 'woorden' | 'tafels'
@@ -65,12 +65,42 @@ export interface PlacedBlock {
 }
 
 export interface Island {
+  naam: string
   /** User-built blocks and furniture. */
   blocks: PlacedBlock[]
   /** Size the player has already seen, so growth can be animated once. */
   seenStep: number
   /** Whether the lighthouse was already handed out, per test id. */
   lighthouses: string[]
+}
+
+export type VehicleId = 'boot' | 'vliegtuig' | 'motor'
+export const VEHICLE_IDS: VehicleId[] = ['boot', 'vliegtuig', 'motor']
+
+export interface Islands {
+  list: Island[]
+  /** Index of the island Katrien is on. */
+  current: number
+  /** stats.rounds and days.played at the update to schema 3: rounds and days count from there. */
+  roundsBase: number
+  daysBase: number
+  vehicles: VehicleId[]
+}
+
+export const FIRST_ISLAND_NAME = 'Regenboogeiland'
+
+export function emptyIsland(naam = FIRST_ISLAND_NAME): Island {
+  return { naam, blocks: [], seenStep: 0, lighthouses: [] }
+}
+
+export function emptyIslands(): Islands {
+  return { list: [emptyIsland()], current: 0, roundsBase: 0, daysBase: 0, vehicles: ['boot'] }
+}
+
+/** The island Katrien is on now. */
+export function currentIsland(p: Profile): Island {
+  const list = p.islands.list
+  return list[p.islands.current] ?? list[0]
 }
 
 export interface Look {
@@ -84,7 +114,7 @@ export interface Profile {
   /** Learning state per test id and word. */
   words: Record<string, Record<string, WordState>>
   tafels: Tafels
-  island: Island
+  islands: Islands
   inventory: Inventory
   look: Look
   days: Days
@@ -108,7 +138,7 @@ export function emptyProfile(naam = 'Wyne'): Profile {
     naam,
     words: {},
     tafels: emptyTafels(),
-    island: { blocks: [], seenStep: 0, lighthouses: [] },
+    islands: emptyIslands(),
     inventory: {},
     look: { hats: [], pattern: null, cape: null },
     days: emptyDays(),
@@ -138,20 +168,6 @@ function migrateProfile(raw: unknown): Profile {
     for (const [word, state] of Object.entries(obj(words))) p.words[toets][word] = reviveState(state)
   }
 
-  const island = obj(v.island)
-  if (Array.isArray(island.blocks)) {
-    p.island.blocks = island.blocks
-      .map((b) => obj(b))
-      .filter((b) => typeof b.type === 'string' && ITEM_IDS.has(b.type))
-      .map((b) => {
-        const out: PlacedBlock = { x: Math.round(num(b.x, 0)), z: Math.round(num(b.z, 0)), y: Math.max(0, Math.round(num(b.y, 0))), type: b.type as ItemId }
-        const rot = Math.round(num(b.rot, 0)) % 4
-        if (rot > 0) out.rot = rot
-        return out
-      })
-  }
-  p.island.seenStep = num(island.seenStep, 0)
-  if (Array.isArray(island.lighthouses)) p.island.lighthouses = island.lighthouses.filter((x): x is string => typeof x === 'string')
 
   for (const [id, n] of Object.entries(obj(v.inventory))) {
     if (ITEM_IDS.has(id)) p.inventory[id as ItemId] = Math.max(0, Math.round(num(n, 0)))
@@ -199,7 +215,49 @@ function migrateProfile(raw: unknown): Profile {
   p.stats = { rounds: num(stats.rounds, 0), fed: num(stats.fed, 0), answers: num(stats.answers, 0) }
   p.buildTime = Math.max(0, Math.min(CAP_SECONDS, num(v.buildTime, START_SECONDS)))
   p.extensionUsed = v.extensionUsed === true
+  p.islands = migrateIslands(v, p)
   return p
+}
+
+function migrateIsland(raw: unknown, naam: string): Island {
+  const island = obj(raw)
+  const out = emptyIsland(typeof island.naam === 'string' && island.naam ? island.naam : naam)
+  if (Array.isArray(island.blocks)) {
+    out.blocks = island.blocks
+      .map((b) => obj(b))
+      .filter((b) => typeof b.type === 'string' && ITEM_IDS.has(b.type))
+      .map((b) => {
+        const block: PlacedBlock = { x: Math.round(num(b.x, 0)), z: Math.round(num(b.z, 0)), y: Math.max(0, Math.round(num(b.y, 0))), type: b.type as ItemId }
+        const rot = Math.round(num(b.rot, 0)) % 4
+        if (rot > 0) block.rot = rot
+        return block
+      })
+  }
+  out.seenStep = Math.max(0, num(island.seenStep, 0))
+  if (Array.isArray(island.lighthouses)) out.lighthouses = island.lighthouses.filter((x): x is string => typeof x === 'string')
+  return out
+}
+
+/**
+ * Schema 3 keeps a list of islands. A schema 1 or 2 save has one `island`: it becomes
+ * the first one, and rounds and days for new land and vehicles count from now on.
+ */
+function migrateIslands(v: Record<string, unknown>, p: Profile): Islands {
+  const raw = obj(v.islands)
+  if (!v.islands || !Array.isArray(raw.list)) {
+    return { ...emptyIslands(), list: [migrateIsland(v.island, FIRST_ISLAND_NAME)], roundsBase: p.stats.rounds, daysBase: p.days.played }
+  }
+  const list = raw.list.map((x, i) => migrateIsland(x, i === 0 ? FIRST_ISLAND_NAME : `Eiland ${i + 1}`))
+  if (list.length === 0) list.push(emptyIsland())
+  const current = Math.round(num(raw.current, 0))
+  const owned = Array.isArray(raw.vehicles) ? raw.vehicles : []
+  return {
+    list,
+    current: current >= 0 && current < list.length ? current : 0,
+    roundsBase: Math.max(0, num(raw.roundsBase, p.stats.rounds)),
+    daysBase: Math.max(0, num(raw.daysBase, p.days.played)),
+    vehicles: VEHICLE_IDS.filter((id) => id === 'boot' || owned.includes(id)),
+  }
 }
 
 function migrateTafels(raw: unknown): Tafels {
