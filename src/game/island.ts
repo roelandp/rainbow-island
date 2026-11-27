@@ -28,8 +28,8 @@ export function islandSize(learned: number, facts = 0): IslandSize {
   return sizeForStep(Math.floor(points(learned, facts) / POINTS_PER_STEP))
 }
 
-export function sizeForStep(step: number): IslandSize {
-  const maxSteps = (MAX_SIZE - START_SIZE) * 2
+export function sizeForStep(step: number, max = MAX_SIZE): IslandSize {
+  const maxSteps = (max - START_SIZE) * 2
   const s = Math.max(0, Math.min(maxSteps, step))
   return { w: START_SIZE + Math.ceil(s / 2), d: START_SIZE + Math.floor(s / 2), step: s }
 }
