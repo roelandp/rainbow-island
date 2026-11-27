@@ -597,6 +597,42 @@ function steps() {
         await page.evaluate(() => (window.__app.nextAnimal = window.__app.__origNextAnimal))
       },
     },
+    // ---------- islands and travel ----------
+    {
+      name: 'islands-seed',
+      shots: false,
+      run: async (page) => {
+        await profile(
+          page,
+          "p.islands.list = [p.islands.list[0], { naam: 'Zonnetjeseiland', blocks: [{ x: 0, z: 0, y: 0, type: 'zand' }, { x: 0, z: 0, y: 1, type: 'bloemen' }], seenStep: 4, lighthouses: [] }, { naam: 'Sterreneiland', blocks: [], seenStep: 0, lighthouses: [] }]; p.islands.vehicles = ['boot', 'vliegtuig', 'motor']; p.islands.current = 0",
+        )
+        await goTo(page, 'menu')
+        await sleep(1500)
+      },
+    },
+    { name: 'eilanden-start', run: async (page) => { await sleep(300) } },
+    ...['boot', 'vliegtuig', 'motor'].flatMap((vehicle, i) => [
+      {
+        name: `reis-${vehicle}`,
+        run: async (page) => {
+          const to = i % 2 === 0 ? 1 : 0
+          await page.evaluate(([to, vehicle]) => {
+            window.__trip = window.__app.travelTo(to, vehicle)
+          }, [to, vehicle])
+          await sleep(vehicle === 'motor' ? 2000 : 1300)
+        },
+      },
+      {
+        name: `reis-${vehicle}-aankomst`,
+        shots: false,
+        run: async (page) => {
+          await page.evaluate(() => window.__trip)
+          await sleep(400)
+        },
+      },
+    ]),
+    { name: 'eiland-2', run: async (page) => { await goTo(page, 'menu'); await sleep(1200) } },
+    { name: 'islands-reset', shots: false, run: async (page) => { await page.evaluate(() => window.__app.travelTo(0, 'boot')); await profile(page, 'p.islands.list = [p.islands.list[0]]; p.islands.current = 0') } },
     // ---------- times tables ----------
     { name: 'tafels-start', run: async (page) => { await profile(page, "p.settings.vak = 'tafels'"); await goTo(page, 'menu'); await sleep(1500) } },
     {

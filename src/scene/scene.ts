@@ -9,10 +9,14 @@ import { Water, WATER_Y } from './water'
 import { Effects, type BurstKind } from './effects'
 import { Clouds, skyGradient } from './sky'
 import { loadOptionalGlb, normalizeModel } from './glb'
+import { animateVehicle, buildFarIsland, buildRegenboogbrug, buildVehicle, type VehicleKind } from './vehicles'
 import { Animator, damp, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, lerp } from './tween'
 
 
 /** Pinch zoom limits: never so far out the island is a dot, never so close it falls apart. */
+const MAX_FAR = 5
+/** How far out a vehicle goes before the island changes. */
+const TRAVEL_DIST = 6
 export const ZOOM_MIN = 0.75
 export const ZOOM_MAX = 2.2
 export type { CatPose, CatKind, ImageInset } from './cat'
@@ -126,6 +130,12 @@ export class IslandScene {
   // animal
   private actor: Actor | null = null
 
+  // travel and far islands
+  private readonly far = new THREE.Group()
+  private farKey = ''
+  private travelling = false
+  private travelVehicle: { kind: VehicleKind; v: THREE.Group } | null = null
+
   // scratch
   private readonly v1 = new THREE.Vector3()
   private readonly v2 = new THREE.Vector3()
@@ -169,7 +179,7 @@ export class IslandScene {
     this.sun.shadow.radius = 3
     this.scene.add(this.sun, this.sun.target)
 
-    this.scene.add(this.water.mesh, this.island.group, this.blocks.group, this.props.group, this.effects.group, this.clouds.mesh)
+    this.scene.add(this.water.mesh, this.island.group, this.blocks.group, this.props.group, this.effects.group, this.clouds.mesh, this.far)
 
     // cat rig: root (position) > squash (scale/lean around the feet) > avatar
     this.catRoot.name = 'cat-root'
@@ -252,13 +262,130 @@ export class IslandScene {
     return p
   }
 
-  /** Other islands, far out in the water. Filled in by the travel work. */
-  setFarIslands(_islands: { w: number; d: number }[]): void {}
+  /** Other islands, small and far out towards the horizon. At most five are shown. */
+  setFarIslands(islands: { w: number; d: number }[]): void {
+    const key = JSON.stringify(islands.slice(0, MAX_FAR))
+    if (key === this.farKey) return
+    this.farKey = key
+    for (const c of [...this.far.children]) c.removeFromParent()
+    for (const i of islands.slice(0, MAX_FAR)) this.far.add(buildFarIsland(i.w, i.d))
+  }
 
-  /** Travel to another island: the new size first, then `swap` for the data. */
-  async travel(_vehicle: 'boot' | 'vliegtuig' | 'motor', to: { w: number; d: number }, swap: () => void): Promise<void> {
-    await this.setIslandSize(to.w, to.d, false)
-    swap()
+  /**
+   * Travel to another island. Katrien gets in at the shore, the vehicle leaves towards the
+   * horizon (the motorbike over a rainbow bridge, the plane into the sky), the island
+   * changes while she is away, then she arrives at the new shore and hops out.
+   * `swap` runs right after the new island size is set, so blocks fit the new land.
+   */
+  async travel(kind: VehicleKind, to: { w: number; d: number }, swap: () => void): Promise<void> {
+    await this.ready
+    if (this.travelling || this.disposed) {
+      swap()
+      return
+    }
+    this.travelling = true
+    const alive = () => !this.disposed
+    const vehicle = buildVehicle(kind)
+    const bridge = kind === 'motor' ? buildRegenboogbrug(1) : null
+    this.travelVehicle = { kind, v: vehicle }
+    this.scene.add(vehicle)
+    if (bridge) this.scene.add(bridge)
+    // Sideways out of the picture (screen right), and back in from the left: the far
+    // side would run past the horizon into the sky.
+    const dir = new THREE.Vector3(this.right.x, 0, this.right.z).normalize()
+    const yaw = Math.atan2(dir.x, dir.z)
+    const seat = vehicle.userData.seat as THREE.Object3D
+    const seatPos = new THREE.Vector3()
+    const rideY = kind === 'boot' ? WATER_Y - 0.06 : kind === 'motor' ? WATER_Y + 0.03 : WATER_Y + 0.05
+    const ride = (from: THREE.Vector3, toP: THREE.Vector3, k: number, lift: number) => {
+      vehicle.position.lerpVectors(from, toP, k)
+      vehicle.position.y += lift
+      vehicle.updateMatrixWorld(true)
+      seat.getWorldPosition(seatPos)
+      this.catPos.set(seatPos.x, 0, seatPos.z)
+      this.catBaseY = seatPos.y
+    }
+    const ends = (side: 1 | -1) => {
+      const c = new THREE.Vector3(this.island.centerX, rideY, this.island.centerZ)
+      const shore = Math.abs(dir.x) * (this.island.w / 2) + Math.abs(dir.z) * (this.island.d / 2) + 0.55
+      // Far enough to leave the picture: half the view width in world units, plus a margin.
+      const out = Math.max(TRAVEL_DIST, (this.width / 2) * this.frame.s + 2.5)
+      return { shore: c.clone().addScaledVector(dir, side * shore), away: c.clone().addScaledVector(dir, side * out), len: out - shore }
+    }
+    try {
+      this.catMoving = true
+      this.cat?.face(dir.x, dir.z)
+      let { shore, away, len } = ends(1)
+      vehicle.rotation.y = yaw
+      vehicle.position.copy(shore)
+      if (bridge) {
+        bridge.position.copy(shore).setY(WATER_Y)
+        bridge.rotation.y = yaw
+        bridge.scale.z = 0.001
+        await this.anim.run(0.8, (k) => (bridge.scale.z = Math.max(0.001, easeOutCubic(k) * len)), alive)
+      }
+      // hop in
+      const start = this.catPos.clone()
+      const startY = this.catBaseY
+      await this.anim.run(0.5, (k) => {
+        ride(shore, shore, 0, 0)
+        const e = easeInOutSine(k)
+        this.catPos.lerpVectors(start, this.catPos, e)
+        this.catBaseY = lerp(startY, this.catBaseY, e) + Math.sin(Math.PI * k) * 0.35
+      }, alive)
+      this.audio('start')
+      await this.anim.run(1.5, (k) => {
+        const e = easeInCubic(k)
+        ride(shore, away, e, kind === 'vliegtuig' ? e * 3.2 : 0)
+        if (kind === 'vliegtuig') vehicle.rotation.x = -0.35 * Math.min(1, k * 3)
+      }, alive)
+      if (!alive()) return
+      // away: change the island
+      await this.setIslandSize(to.w, to.d, false)
+      swap()
+      if (bridge) bridge.visible = false
+      // arrive from the other side
+      ;({ shore, away, len } = ends(-1))
+      if (bridge) {
+        bridge.position.copy(shore).setY(WATER_Y)
+        bridge.rotation.y = yaw + Math.PI
+        bridge.scale.z = len
+        bridge.visible = true
+      }
+      vehicle.rotation.y = yaw
+      await this.anim.run(1.5, (k) => {
+        const e = easeOutCubic(k)
+        ride(away, shore, e, kind === 'vliegtuig' ? (1 - e) * 3.2 : 0)
+        if (kind === 'vliegtuig') vehicle.rotation.x = -0.3 * Math.min(1, (1 - k) * 3)
+      }, alive)
+      // hop out onto the new island
+      const inVehicle = this.catPos.clone()
+      const inY = this.catBaseY
+      this.placeCatHome()
+      const home = this.catPos.clone()
+      const homeY = this.catBaseY
+      await this.anim.run(0.55, (k) => {
+        const e = easeInOutSine(k)
+        this.catPos.lerpVectors(inVehicle, home, e)
+        this.catBaseY = lerp(inY, homeY, e) + Math.sin(Math.PI * k) * 0.4
+      }, alive)
+      if (bridge) await this.anim.run(0.5, (k) => (bridge.scale.z = Math.max(0.001, (1 - k) * len)), alive)
+    } finally {
+      vehicle.removeFromParent()
+      bridge?.removeFromParent()
+      this.travelVehicle = null
+      this.travelling = false
+      this.catMoving = false
+      this.catHop = 0
+      if (!this.island.contains(this.catTile.x, this.catTile.z)) this.placeCatHome()
+      this.cat?.face(-this.fwd.x + this.right.x * 0.45, -this.fwd.z + this.right.z * 0.45)
+    }
+  }
+
+  /** Hook for a travel sound; the scene has no audio of its own. */
+  onTravelSound: ((name: string) => void) | null = null
+  private audio(name: string): void {
+    this.onTravelSound?.(name)
   }
 
   setBlocks(blocks: PlacedBlock[]): void {
@@ -377,6 +504,7 @@ export class IslandScene {
   }
 
   catJump(): void {
+    if (this.travelling) return
     const seq = ++this.catSeq
     const alive = () => seq === this.catSeq && !this.disposed
     const sq = this.catSquash.scale
@@ -448,6 +576,8 @@ export class IslandScene {
   /** Walks Katrien to a tile centre, hopping up/down block heights. */
   async catWalkTo(x: number, z: number): Promise<void> {
     await this.ready
+    // Riding a vehicle: no walking about until she is out.
+    if (this.travelling) return
     const seq = ++this.walkSeq
     const alive = () => seq === this.walkSeq && !this.disposed
     const minX = this.island.minX
@@ -1159,7 +1289,27 @@ export class IslandScene {
     }
   }
 
+  /** Far islands sit in a row behind the island, as seen from the camera, just before the haze. */
+  private placeFarIslands(islandFar: number): void {
+    const n = this.far.children.length
+    if (n === 0) return
+    const cx = this.island.centerX
+    const cz = this.island.centerZ
+    const dist = islandFar + 1.5
+    const spread = Math.max(this.island.w, this.island.d) * 0.55 + 1
+    this.far.children.forEach((c, i) => {
+      const side = n === 1 ? 0.55 : -1 + (2 * i) / (n - 1)
+      const back = i % 2 === 0 ? 0 : 0.7
+      c.position.set(cx + this.fwd.x * (dist + back) + this.right.x * side * spread, WATER_Y - 0.08, cz + this.fwd.z * (dist + back) + this.right.z * side * spread)
+    })
+  }
+
   private updateActor(dt: number, t: number): void {
+    if (this.travelVehicle) {
+      const { kind, v } = this.travelVehicle
+      animateVehicle(kind, v, t)
+      if (kind === 'boot') v.rotation.z = 0.04 * Math.sin(t * 2.1)
+    }
     const a = this.actor
     if (!a) return
     if (a.glb) animateWhole(a.model, a.state, t)
@@ -1211,7 +1361,8 @@ export class IslandScene {
       }
     }
     const catH = (this.cat?.height ?? 1.1) + 0.1
-    addPt(this.catPos.x, this.catBaseY + catH, this.catPos.z)
+    // While travelling the camera stays on the island and lets Katrien ride out of view.
+    if (!this.travelling) addPt(this.catPos.x, this.catBaseY + catH, this.catPos.z)
     const spot = this.actor?.spot ?? this.visitorSpot().spot
     addPt(spot.x, spot.y + 0.95, spot.z)
     this.blocks.forEachColumn((x, z, top) => {
@@ -1255,6 +1406,7 @@ export class IslandScene {
     const islandFar = Math.abs(this.fwd.x) * hx + Math.abs(this.fwd.z) * hz
     const fadeEnd = Math.max(islandFar + 2.3, horizonViewY / sinE)
     const fadeStart = fadeEnd - 2.0
+    this.placeFarIslands(islandFar)
     this.water.setView(this.fwd.x, this.fwd.z, fadeStart, fadeEnd)
     const realHorizonY = fadeEnd * sinE
     const horizonPx = (cam.top - realHorizonY) / f.s

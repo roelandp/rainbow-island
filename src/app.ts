@@ -20,7 +20,7 @@ import { CatDresser, POSE_SPRITE } from './scene/dressup'
 import { sanitiseLook, type LookProgress } from './content/looks'
 import { clear, el } from './ui/dom'
 
-export type ScreenId = 'menu' | 'round' | 'sommen' | 'result' | 'toets' | 'tafeltoets' | 'kaart' | 'tafelkaart' | 'instellingen' | 'bouwen' | 'aankleden'
+export type ScreenId = 'menu' | 'round' | 'sommen' | 'result' | 'toets' | 'tafeltoets' | 'kaart' | 'tafelkaart' | 'instellingen' | 'bouwen' | 'aankleden' | 'reizen'
 
 export interface Screen {
   root: HTMLElement
@@ -112,6 +112,7 @@ export class App {
     try {
       const real = new IslandScene(this.stage, { base: this.base, models: __MODELS__ })
       scene = real
+      real.onTravelSound = () => this.audio.play('start')
       kind = 'laden'
       // The avatar loads asynchronously; read the kind once it settled.
       void real.ready.then(() => {
