@@ -72,9 +72,9 @@ Kiezen tilt een woord hooguit naar box 3; box 4 en hoger verdien je met typen. T
 
 **Tempo voor een 7-jarige:** rondes van 10 vragen in plaats van 12. Knoppen minimaal 64 px. Antwoordtekst groter dan bij Viggo. Schoolschrift-font voor het Nederlands in beeld; Engelse woorden en zinnen in een rond schreefloos font (systeemfont), zoals in haar schoolboek.
 
-**Dieren:** dezelfde vijf, met zinnetjes in simpel Nederlands met "Katrien" ("Hoi Katrien! Wat betekent dit in het Nederlands?", "Kwak! Weet jij wat {woord} betekent?").
+**Dieren:** dezelfde vijf plus Ollie, en Papa die in de meeste rondes één keer met de helikopter komt (dubbele punten), met zinnetjes in simpel Nederlands met "Katrien" ("Hoi Katrien! Wat betekent dit in het Nederlands?", "Kwak! Weet jij wat {woord} betekent?").
 
-**Aankleden:** hoedjes uit Kit Nugget plus de Rainbow Kitten-items (strik, kroon, feesthoed, cape alleen bij de sprite, muisje). Unlocks op geleerde woorden, rondes en dagen. Op het 3D-model alleen hoedjes en accessoires op de kop.
+**Aankleden:** hoedjes uit Kit Nugget plus de Rainbow Kitten-items (strik, kroon, feesthoed, cape alleen bij de sprite, muisje). Unlocks op geleerde woorden, rondes en dagen. Op het 3D-model alles behalve de cape (ook nek, bek en poot, sinds 27 november).
 
 ## Controle
 
@@ -101,7 +101,18 @@ Live: https://roelandp.github.io/rainbow-island/ (Pages via Actions).
 
 ### Wijzigingen 14 oktober: tafels (overgenomen uit Kit Nugget Eiland)
 - De toets van 8 oktober is geweest. Het tafelspel van Kit Nugget Eiland (commits 20e93bb en 054f355 daar) is hierheen gekopieerd, met dezelfde gameplay: schakelaar Woordjes / Tafels op het startscherm (`settings.vak`), sommenronde van 15 met numpad (`ui/sommen.ts`), hulp met steunsom, visje, Tafelkaart met grafieken, proeftoets tafels, tafels kiezen in Instellingen, cadeau per tafel en vuurtorentje bij alle tien. Engine in `src/engine/tafels/`.
-- Verschillen met Kit Nugget: geen Papa (dus geen dubbele punten), geen import uit Kit Nugget Klimt, dierzinnetjes voor sommen (`askSom`) met Katrien en Ollie.
+- Verschillen met Kit Nugget: geen import uit Kit Nugget Klimt, dierzinnetjes voor sommen (`askSom`) met Katrien en Ollie. (Papa kwam er op 27 november bij, zie hieronder.)
 - Opslag schema 2 (`profile.tafels`); een bestaande save krijgt lege tafels.
 - Eilandgroei: woorden (geleerd + bijna) en geautomatiseerde sommen samen, een strook per 5 woorden of 10 sommen, max 13x13.
 - Screenshots: de stappen `tafels-*`, `som-*`, `tafelkaart*` en `tafeltoets-*` in `scripts/screenshots.mjs`. De typ-stappen falen sinds Wyne niet meer typt.
+
+### Wijzigingen 27 november: meer eilanden, voertuigen, aankleden, Papa
+Wensen van Wyne (opname 26 november). Ontwerp: `docs/superpowers/specs/2026-11-27-eilanden-aankleden-papa-design.md`, plan: `docs/superpowers/plans/2026-11-27-eilanden-aankleden-papa.md`.
+- **Meer eilanden** (`game/islands.ts`, `game/islandflow.ts`): land komt uit woorden (geleerd of bijna, 2 punten), geautomatiseerde sommen (1 punt) en elke 10 rondes (10 punten); 10 punten is een strook. Eiland 1 groeit tot 13x13, daarna komt een nieuw eiland dat tot 8x8 groeit, en zo verder. Namen: Regenboogeiland, Zonnetjeseiland, Sterreneiland, ... Eilanden en land gaan nooit weg. Op elk eiland bouw je apart; blokken, meubels, snoepjes en bouwtijd zijn één voorraad. De vuurtoren-markering blijft op eiland 1.
+- **Voertuigen** (`game/vehicles.ts`, `scene/vehicles.ts`): bootje meteen, rood vliegtuigje na 10 rondes, motor (over een regenboogbrug) na 5 speeldagen, allebei geteld vanaf de update. Scherm **Reizen** op het startscherm zodra er 2 eilanden zijn (`ui/reizen.ts`). De reis gaat zijwaarts het beeld uit en komt van de andere kant terug; andere eilanden liggen klein in de verte. Nieuw eiland of voertuig: melding op het resultaat- of startscherm, met "Ga naar ...".
+- **Opslag schema 3**: `profile.islands` = `{ list, current, roundsBase, daysBase, vehicles }`; een schema-2-save wordt eiland 1 zonder verlies (fixtures in `src/storage/fixtures/`, test `storage/schema.test.ts`). Rondes en dagen voor land, voertuigen en de halsband tellen vanaf `roundsBase`/`daysBase`.
+- **Aankleden**: nieuwe plekken `over` (helm, nu een getekende glazen bol), `neck` (ketting met parels, nieuwe halsband na 3 speeldagen), `mouth` (speelmuis hangt aan zijn staartje), `paw` (bolletje wol). Op nek, bek en poot één item tegelijk; de helm en hoedjes sluiten elkaar uit (`toggleItem`), onder de helm worden hoedjes niet getekend (`visibleHats`). Een oude outfit blijft staan tot Wyne zelf omkleedt. Ankers per sprite in `scene/dressup.ts`, voor 3D in `VIRTUAL_MOUNTS`.
+- **Papa met de helikopter** uit Kit Nugget Eiland (`scene/visitors.ts`, `public/models/papa.glb`): in de meeste rondes één keer, ook bij sommen; goed antwoord = dubbele blokken en bouwtijd met "x2 DUBBELE PUNTEN!".
+- Screenshots: stappen `eilanden-*`, `reizen*`, `reis-*`, `nieuw-eiland`, `eiland-2`, `aankleden-*` (alle vier de houdingen en 3D), `papa-*`.
+- Nog te doen: hetzelfde naar Kit Nugget Eiland (eigen ontwerp), daarna een eigen huisdier voor Katrien.
+

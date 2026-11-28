@@ -1,6 +1,6 @@
 # Rainbow Island
 
-Engelse woordjes oefenen voor Wyne (7). Katrien, een lapjeskitten, woont op een piepklein eiland. Dieren uit de buurt komen langs met een vraag over een Engels woord of een kort Engels zinnetje. Goede antwoorden leveren blokken, meubels en vissnoepjes op, en hoe meer woorden echt geleerd zijn, hoe groter het eiland wordt.
+Engelse woordjes oefenen voor Wyne (7). Katrien, een lapjeskitten, woont op een piepklein eiland. Dieren uit de buurt komen langs met een vraag over een Engels woord of een kort Engels zinnetje. Goede antwoorden leveren blokken, meubels en vissnoepjes op, en hoe meer woorden echt geleerd zijn (en hoe vaker ze speelt), hoe groter het eiland wordt. Is het eiland vol, dan komt er een nieuw eiland bij, waar Katrien naartoe reist met een bootje, een rood vliegtuigje of een motor.
 
 Live: https://roelandp.github.io/rainbow-island/
 
