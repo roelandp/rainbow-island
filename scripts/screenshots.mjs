@@ -655,6 +655,43 @@ function steps() {
         await page.evaluate(() => (window.__app.nextAnimal = window.__app.__origNextAnimal))
       },
     },
+    {
+      name: 'papa-komt',
+      run: async (page) => {
+        await page.evaluate(() => {
+          const app = window.__app
+          if (!app.__origNextAnimal) app.__origNextAnimal = app.nextAnimal.bind(app)
+          app.nextAnimal = () => 'papa'
+        })
+        await forceQuestion(page, 'swimming pool', 'reverse')
+        await goTo(page, 'round')
+        await page.waitForFunction(() => /:/.test(document.querySelector('.q-who')?.textContent ?? ''), null, { timeout: 12000 }).catch(() => {})
+        await sleep(800)
+      },
+    },
+    {
+      name: 'papa-dubbel',
+      run: async (page) => {
+        await clickOption(page, true)
+        await sleep(700)
+      },
+    },
+    {
+      name: 'papa-som',
+      run: async (page) => {
+        await goTo(page, 'sommen')
+        await page.waitForFunction(() => /:/.test(document.querySelector('.q-who')?.textContent ?? ''), null, { timeout: 12000 }).catch(() => {})
+        await sleep(800)
+      },
+    },
+    {
+      name: 'papa-reset',
+      shots: false,
+      run: async (page) => {
+        await page.evaluate(() => (window.__app.nextAnimal = window.__app.__origNextAnimal))
+        await goTo(page, 'menu')
+      },
+    },
     // ---------- islands and travel ----------
     {
       name: 'islands-seed',

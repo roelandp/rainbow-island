@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { buildPapa } from './visitors'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 /**
@@ -12,18 +13,21 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
  * Units: 1 = one island tile. Feet at y = 0, facing +Z.
  */
 
-export type AnimalId = 'eend' | 'schildpad' | 'uil' | 'konijn' | 'kikker' | 'olifant'
+/** Papa is a special visitor: not in ANIMAL_IDS, he comes by helicopter once in most rounds. */
+export type AnimalId = 'eend' | 'schildpad' | 'uil' | 'konijn' | 'kikker' | 'olifant' | 'papa'
 
 export const ANIMAL_IDS: AnimalId[] = ['eend', 'schildpad', 'uil', 'konijn', 'kikker', 'olifant']
 
 /** How the animal travels to the island. */
-export const ANIMAL_TRAVEL: Record<AnimalId, 'swim' | 'boat' | 'fly' | 'hop'> = {
+export type Travel = 'swim' | 'boat' | 'fly' | 'hop' | 'heli'
+export const ANIMAL_TRAVEL: Record<AnimalId, Travel> = {
   eend: 'swim',
   schildpad: 'swim',
   kikker: 'swim',
   olifant: 'swim',
   uil: 'fly',
   konijn: 'boat',
+  papa: 'heli',
 }
 
 export type AnimalState = 'idle' | 'swim' | 'walk' | 'fly' | 'happy' | 'talk'
@@ -664,6 +668,7 @@ export function buildAnimal(id: AnimalId): THREE.Group {
     case 'konijn': return buildRabbit()
     case 'kikker': return buildFrog()
     case 'olifant': return buildElephant()
+    case 'papa': return buildPapa(null)
   }
 }
 

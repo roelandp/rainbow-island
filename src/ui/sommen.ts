@@ -12,7 +12,7 @@ import { EXTENSION_SECONDS, LEARNED_BONUS, UNLOCK_RIGHT, addTime, clock, nextRun
 import { inventoryChip, sleep, updateInventoryChip, watchInsets } from './common'
 import { el } from './dom'
 import { Numpad } from './numpad'
-import type { RoundOptions, RoundResult } from './round'
+import { doublePoints, type RoundOptions, type RoundResult } from './round'
 
 /** Sums go quicker than words, so a round has a few more. */
 export const SOM_ROUND_LENGTH = 15
@@ -114,6 +114,8 @@ export function sommenScreen(app: App, payload?: unknown): Screen {
   }
 
   let currentAnimal = animalById(app.nextAnimal())
+  /** Papa flies in once in most rounds, somewhere in the middle. Never in the short unlock round. */
+  const papaAt = !unlock && Math.random() < 0.85 ? 2 + Math.floor(Math.random() * Math.max(1, length - 3)) : -1
   let seq = 0
   let answered = false
   let arrival: Promise<void> = Promise.resolve()
@@ -132,10 +134,13 @@ export function sommenScreen(app: App, payload?: unknown): Screen {
       if (before > 0 && run === 0) app.toast('Oeps, nog een keer! 5 goed op een rij en je mag weer bouwen.')
     }
     streak = nextStreak(streak, outcome)
+    // Papa: a right answer counts double, twice the blocks and twice the time.
+    const papaBonus = currentAnimal.id === 'papa' && outcome !== 'wrong'
     const items = rewardFor('recognize', outcome, streak, rng)
+    if (papaBonus) items.push(...rewardFor('recognize', outcome, 0, rng))
     if (caught) items.push('vis')
     earned.push(...items)
-    const time = unlock ? 0 : secondsFor(outcome) + (nowLearned ? LEARNED_BONUS : 0)
+    const time = (unlock ? 0 : secondsFor(outcome) + (nowLearned ? LEARNED_BONUS : 0)) * (papaBonus ? 2 : 1)
     seconds += time
     app.saveTafelEngine(engine)
     app.store.update((p) => {
@@ -148,19 +153,22 @@ export function sommenScreen(app: App, payload?: unknown): Screen {
 
   async function celebrate(items: ItemId[], caught: boolean): Promise<void> {
     app.audio.play('right')
+    const papa = currentAnimal.id === 'papa'
+    if (papa) doublePoints(app, root)
+    const toast = (text: string) => (papa ? window.setTimeout(() => app.toast(text), 2300) : app.toast(text))
     app.scene.catJump()
     app.scene.animalState('happy')
     app.scene.burst('sparkle', 'cat')
     if (caught) {
       app.audio.play('purr')
-      app.toast('Katrien vangt het visje!')
+      toast('Katrien vangt het visje!')
     } else if (streak > 0 && streak % 5 === 0) {
       app.audio.play('streak', streak)
-      app.toast(`${streak} op een rij! Een meubelstuk voor het eiland!`)
+      toast(`${streak} op een rij! Een meubelstuk voor het eiland!`)
       app.scene.burst('stars', 'cat')
     } else if (streak > 0 && streak % 3 === 0) {
       app.audio.play('streak', streak)
-      app.toast(`${streak} op een rij! Een vissnoepje voor Katrien!`)
+      toast(`${streak} op een rij! Een vissnoepje voor Katrien!`)
     }
     window.setTimeout(() => app.audio.play('reward'), 350)
     await app.flyRewards(items, invChip)
@@ -202,7 +210,7 @@ export function sommenScreen(app: App, payload?: unknown): Screen {
     }
     updateTop()
     const sel = engine.next()
-    const animal = animalById(app.nextAnimal())
+    const animal = animalById(index === papaAt ? 'papa' : app.nextAnimal())
     currentAnimal = animal
     const line = pick(animal.askSom, sumLabel(sel.fact.a, sel.fact.b))
     const who = showQuestion(sel, `${animal.naam} komt eraan...`)

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import * as Animals from './animals'
-import { ANIMAL_TRAVEL, animateAnimal, buildAnimal, buildBoat, type AnimalId, type AnimalState } from './animals'
+import { ANIMAL_TRAVEL, animateAnimal, buildAnimal, buildBoat, type AnimalId, type AnimalState, type Travel } from './animals'
+import { animateHelicopter, animatePapa, buildHelicopter, buildPapa } from './visitors'
 import { loadCat, type CatAvatar, type CatKind, type CatPose, type ImageInset } from './cat'
 import { BlockLayer, type PlacedBlock } from './blocks'
 import { PropLayer, PROP_HEIGHT, type PlacedProp } from './props'
@@ -68,7 +69,7 @@ interface Actor {
   alive: boolean
   spot: THREE.Vector3
   dir: THREE.Vector3
-  travel: 'swim' | 'boat' | 'fly' | 'hop'
+  travel: Travel
   boat: THREE.Group | null
   hop: number
 }
@@ -663,7 +664,8 @@ export class IslandScene {
     if (this.disposed) return
     if (this.actor) this.removeActor(this.actor)
 
-    const model = gltf ? normalizeModel(gltf.scene, 0.7) : buildAnimal(id)
+    // Papa: the scanned head on a little animated body.
+    const model = id === 'papa' ? buildPapa(gltf ? normalizeModel(gltf.scene, 0.46) : null) : gltf ? normalizeModel(gltf.scene, 0.7) : buildAnimal(id)
     model.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) o.castShadow = true
     })
@@ -675,7 +677,7 @@ export class IslandScene {
       id,
       root,
       model,
-      glb: !!gltf,
+      glb: !!gltf && id !== 'papa',
       state: 'idle',
       alive: true,
       spot,
@@ -768,6 +770,40 @@ export class IslandScene {
         )
         if (!alive()) return
         root.position.copy(end)
+        break
+      }
+      case 'heli': {
+        const heli = buildHelicopter()
+        actor.boat = heli
+        const seat = (heli.userData.seat as THREE.Object3D | undefined) ?? heli
+        seat.add(root)
+        root.position.set(0, 0, 0)
+        root.rotation.set(0, 0, 0)
+        this.scene.add(heli)
+        const hover = spot.clone().addScaledVector(dir, 1.45)
+        hover.y = 0.55
+        const start = spot.clone().addScaledVector(dir, 9)
+        start.y = 4.2
+        const ctrl = spot.clone().addScaledVector(dir, 4)
+        ctrl.y = 2.6
+        heli.userData.hoverY = null
+        await this.anim.run(
+          2.6,
+          (k) => {
+            const e = easeInOutSine(k)
+            bezier(start, ctrl, hover, e, heli.position)
+            heli.rotation.y = Math.atan2(-dir.x, -dir.z)
+            // Nose down while flying, level when it slows down to hover.
+            heli.rotation.x = 0.28 * Math.sin(Math.PI * Math.min(1, k * 1.2))
+          },
+          alive,
+        )
+        if (!alive()) return
+        heli.rotation.x = 0
+        heli.userData.hoverY = hover.y
+        this.scene.attach(root)
+        actor.state = 'happy'
+        await this.hopActor(actor, spot, 0.5, 0.45)
         break
       }
       case 'hop': {
@@ -882,6 +918,44 @@ export class IslandScene {
             bezierTangent(start, ctrl, end, Math.max(0.02, e), this.v1)
             root.rotation.y = Math.atan2(this.v1.x, this.v1.z)
             root.scale.setScalar(k > 0.8 ? 1 - (k - 0.8) / 0.2 : 1)
+          },
+          alive,
+        )
+        break
+      }
+      case 'heli': {
+        const heli = actor.boat
+        if (!heli) break
+        const seat = (heli.userData.seat as THREE.Object3D | undefined) ?? heli
+        seat.updateMatrixWorld()
+        await this.hopActor(actor, seat.getWorldPosition(new THREE.Vector3()), 0.5, 0.45)
+        if (!alive()) return
+        seat.attach(root)
+        root.position.set(0, 0, 0)
+        root.rotation.set(0, 0, 0)
+        actor.state = 'idle'
+        heli.userData.hoverY = null
+        const start = heli.position.clone()
+        const up = start.clone()
+        up.y = 1.6
+        const end = spot.clone().addScaledVector(dir, 9)
+        end.y = 4.5
+        const r0 = heli.rotation.y
+        await this.anim.run(
+          0.8,
+          (k) => {
+            heli.position.lerpVectors(start, up, easeInOutSine(k))
+            heli.rotation.y = r0 + Math.PI * easeInOutCubic(k)
+          },
+          alive,
+        )
+        if (!alive()) return
+        await this.anim.run(
+          1.8,
+          (k) => {
+            heli.position.lerpVectors(up, end, easeInCubic(k))
+            heli.rotation.x = 0.25 * Math.min(1, k * 3)
+            heli.scale.setScalar(k > 0.8 ? 1 - (k - 0.8) / 0.2 : 1)
           },
           alive,
         )
@@ -1312,9 +1386,15 @@ export class IslandScene {
     }
     const a = this.actor
     if (!a) return
-    if (a.glb) animateWhole(a.model, a.state, t)
+    if (a.model.userData.custom === 'papa') animatePapa(a.model, a.state, t)
+    else if (a.glb) animateWhole(a.model, a.state, t)
     else animateAnimal(a.model as THREE.Group, a.state, t, dt)
-    if (a.boat && a.boat.parent && a.root.parent !== a.boat && a.root.parent?.parent !== a.boat) {
+    if (a.travel === 'heli' && a.boat) {
+      animateHelicopter(a.boat, t)
+      const hy = a.boat.userData.hoverY as number | null
+      if (typeof hy === 'number') a.boat.position.y = hy + 0.05 * Math.sin(t * 2.2)
+    }
+    if (a.travel === 'boat' && a.boat && a.boat.parent && a.root.parent !== a.boat && a.root.parent?.parent !== a.boat) {
       // boat waiting at the shore
       a.boat.position.y = WATER_Y - 0.06 + 0.025 * Math.sin(t * 2.6)
       a.boat.rotation.z = 0.04 * Math.sin(t * 2.1)
