@@ -135,7 +135,7 @@ export class IslandScene {
   private readonly far = new THREE.Group()
   private farKey = ''
   private travelling = false
-  private travelVehicle: { kind: VehicleKind; v: THREE.Group } | null = null
+  private travelVehicle: { kind: VehicleKind; v: THREE.Group; bridge: THREE.Group | null } | null = null
 
   // scratch
   private readonly v1 = new THREE.Vector3()
@@ -285,10 +285,13 @@ export class IslandScene {
       return
     }
     this.travelling = true
-    const alive = () => !this.disposed
+    // Stop any walk that is under way: it would keep moving her off the vehicle.
+    ++this.walkSeq
+    this.setPoseRaw('idle')
+    const alive = () => !this.disposed && this.travelling
     const vehicle = buildVehicle(kind)
     const bridge = kind === 'motor' ? buildRegenboogbrug(1) : null
-    this.travelVehicle = { kind, v: vehicle }
+    this.travelVehicle = { kind, v: vehicle, bridge }
     this.scene.add(vehicle)
     if (bridge) this.scene.add(bridge)
     // Sideways out of the picture (screen right), and back in from the left: the far
@@ -374,13 +377,23 @@ export class IslandScene {
     } finally {
       vehicle.removeFromParent()
       bridge?.removeFromParent()
-      this.travelVehicle = null
-      this.travelling = false
-      this.catMoving = false
-      this.catHop = 0
-      if (!this.island.contains(this.catTile.x, this.catTile.z)) this.placeCatHome()
-      this.cat?.face(-this.fwd.x + this.right.x * 0.45, -this.fwd.z + this.right.z * 0.45)
+      if (this.travelVehicle?.v === vehicle) this.endTravel()
     }
+  }
+
+  /** Ends a trip (normally or after a time-out): no vehicle, Katrien back on her feet on the island. */
+  endTravel(): void {
+    if (!this.travelling) return
+    this.travelVehicle?.v.removeFromParent()
+    this.travelVehicle?.bridge?.removeFromParent()
+    this.travelVehicle = null
+    this.travelling = false
+    this.catMoving = false
+    this.catHop = 0
+    if (!this.island.contains(this.catTile.x, this.catTile.z)) this.placeCatHome()
+    this.catPos.set(this.catTile.x + 0.5, 0, this.catTile.z + 0.5)
+    this.catBaseY = this.surfaceAt(this.catTile.x, this.catTile.z)
+    this.cat?.face(-this.fwd.x + this.right.x * 0.45, -this.fwd.z + this.right.z * 0.45)
   }
 
   /** Hook for a travel sound; the scene has no audio of its own. */

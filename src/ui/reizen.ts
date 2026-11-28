@@ -69,8 +69,11 @@ export function reizenScreen(app: App): Screen {
     render()
     sheet.style.visibility = 'hidden'
     top.style.visibility = 'hidden'
-    await app.travelTo(index, vehicle)
-    if (!disposed) app.go('menu')
+    try {
+      await app.travelTo(index, vehicle)
+    } finally {
+      if (!disposed) app.go('menu')
+    }
   }
 
   let disposed = false

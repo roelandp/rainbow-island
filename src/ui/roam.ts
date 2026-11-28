@@ -20,6 +20,11 @@ export function startRoaming(app: App, opts: { tiredSleep?: boolean } = {}): () 
 
   async function step(): Promise<void> {
     if (stopped || busy) return
+    // Riding to another island: try again once she is there.
+    if (app.travelling) {
+      schedule(1500)
+      return
+    }
     if (Date.now() < app.catHoldUntil) {
       schedule(app.catHoldUntil - Date.now() + 500)
       return
@@ -33,6 +38,10 @@ export function startRoaming(app: App, opts: { tiredSleep?: boolean } = {}): () 
       if (opts.tiredSleep && tired && basket) {
         await app.scene.catWalkTo(basket.x, basket.z)
         if (stopped) return
+        if (app.travelling) {
+          schedule(1500)
+          return
+        }
         app.scene.catPose('sleep')
         return // stays asleep; no further roaming
       }

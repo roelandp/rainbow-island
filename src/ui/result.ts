@@ -101,7 +101,7 @@ export function resultScreen(app: App, payload?: unknown): Screen {
       later.forEach((t) => window.clearTimeout(t))
       // Left quickly: still hand out what was earned, just without the show.
       if (!fired) {
-        app.claimProgress()
+        // New islands and vehicles are not claimed here: the next screen that shows news does it, with the show.
         checkLighthouse(app)
         app.tafelPresents()
       }
@@ -130,8 +130,11 @@ export function showNews(app: App, box: HTMLElement, earned: { islands: number[]
           ;(e.currentTarget as HTMLButtonElement).disabled = true
           const sheet = box.closest<HTMLElement>('.sheet')
           if (sheet) sheet.style.visibility = 'hidden'
-          await app.travelTo(newest, 'boot')
-          app.go('menu')
+          try {
+            await app.travelTo(newest, 'boot')
+          } finally {
+            app.go('menu')
+          }
         },
       }, `⛵ Ga naar ${list[newest].naam}`),
     )

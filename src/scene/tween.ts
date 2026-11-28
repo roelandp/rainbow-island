@@ -62,7 +62,14 @@ export class Animator {
       }
       task.elapsed += dt
       const k = clamp01(task.elapsed / task.dur)
-      task.fn(k, dt)
+      try {
+        task.fn(k, dt)
+      } catch (err) {
+        // A broken frame must never leave an await hanging (a trip, a visit): end the task.
+        console.error(err)
+        task.resolve()
+        continue
+      }
       if (k >= 1) task.resolve()
       else keep.push(task)
     }

@@ -10,6 +10,10 @@ import { statusOf } from './engine/words'
 import { islandSizeAt, islandSteps, landPoints } from './game/islands'
 import { addNewIslands, newVehicles } from './game/islandflow'
 import { earnedVehicles } from './game/vehicles'
+import { guardedTrip } from './game/trip'
+
+/** A trip takes about 5 s; after this long it is given up and Katrien is simply there. */
+const TRIP_TIMEOUT_MS = 12_000
 import { turnTop } from './game/build'
 import { unlimited } from './game/buildtime'
 import { Store } from './storage/store'
@@ -56,6 +60,7 @@ export type SceneApi = Pick<
   | 'resume'
   | 'setFarIslands'
   | 'travel'
+  | 'endTravel'
 >
 
 function nullScene(): SceneApi {
@@ -434,18 +439,19 @@ export class App {
     if (index === p.islands.current || !p.islands.list[index] || !p.islands.vehicles.includes(vehicle)) return Promise.resolve()
     const isl = p.islands.list[index]
     const to = islandSizeAt(index, isl.seenStep)
-    const trip = this.scene
-      .travel(vehicle, to, () => {
-        this.store.update((pp) => {
-          pp.islands.current = index
-        })
-        this.pushPlaced()
-        this.scene.setFarIslands(this.farIslands())
+    const swap = () => {
+      this.store.update((pp) => {
+        pp.islands.current = index
       })
-      .finally(() => {
-        this.trip = null
-        this.syncIsland(true)
-      })
+      this.pushPlaced()
+      this.scene.setFarIslands(this.farIslands())
+    }
+    // Never stuck: the save follows the trip even if the animation fails or hangs.
+    const trip = guardedTrip((once) => this.scene.travel(vehicle, to, once), swap, TRIP_TIMEOUT_MS).finally(() => {
+      this.trip = null
+      this.scene.endTravel()
+      this.syncIsland(true)
+    })
     this.trip = trip
     return trip
   }
