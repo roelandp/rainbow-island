@@ -266,10 +266,19 @@ export class App {
 
   /** Learned words over every test, for the island size. */
   learnedTotal(): number {
+    return this.countStatus('geleerd')
+  }
+
+  /**
+   * Words with this status over every test, also tests that were taken out of
+   * the app: what Wyne learned on an old list keeps counting for the islands.
+   */
+  private countStatus(status: 'geleerd' | 'bijna'): number {
     let n = 0
-    for (const t of TOETSEN) {
-      const words = this.store.profile.words[t.id] ?? {}
-      for (const q of t.questions) if (words[q.word] && statusOf(words[q.word]) === 'geleerd') n++
+    for (const [id, words] of Object.entries(this.store.profile.words)) {
+      const t = TOETSEN.find((x) => x.id === id)
+      const keys = t ? t.questions.map((q) => q.word) : Object.keys(words ?? {})
+      for (const k of keys) if (words?.[k] && statusOf(words[k]) === status) n++
     }
     return n
   }
@@ -281,12 +290,7 @@ export class App {
 
   /** Words over every test that are almost learned (the 'bijna' status). */
   almostTotal(): number {
-    let n = 0
-    for (const t of TOETSEN) {
-      const words = this.store.profile.words[t.id] ?? {}
-      for (const q of t.questions) if (words[q.word] && statusOf(words[q.word]) === 'bijna') n++
-    }
-    return n
+    return this.countStatus('bijna')
   }
 
   /**

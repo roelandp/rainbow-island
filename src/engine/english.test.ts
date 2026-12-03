@@ -5,7 +5,7 @@ import { checkDutchAnswer, checkTyped } from './answer'
 import { buildOptions, pickDistractors } from './distractors'
 import { WordEngine } from './engine'
 import { makeRng } from './rng'
-import { closestAlternative, closestDutch, englishKind, gapSlot, letterHintEn, letterHintFirst } from './text'
+import { alternatives, closestAlternative, closestDutch, englishKind, gapSlot, letterHintEn, letterHintFirst, normalize } from './text'
 import { applyAnswer, emptyState, reviveState, statusOf, typeForEn } from './words'
 
 const HOUR = 3_600_000
@@ -332,9 +332,9 @@ describe('soon: undated test that is close', () => {
     expect(new WordEngine({ toets, seed: 1, now: () => 0 }).msToTest()).toBeNull()
   })
   it('a real date wins over soon', () => {
-    const real = TOETSEN.find((t) => t.id === 'engels_familie')
-    expect(real?.date).toBe('2026-10-08')
-    expect(real?.soon).toBe(false)
+    const real = parseToetsen({ f: { s: { title: 'S', date: '2026-10-08', soon: true, language: 'en', questions: fixture } } } as never)[0]
+    expect(real.date).toBe('2026-10-08')
+    expect(real.soon).toBe(false)
   })
 })
 
@@ -381,5 +381,24 @@ describe('sprint: English list with the test within 5 days', () => {
     s = applyAnswer({ ...s, retryIn: 0 }, 'reverse', 'wrong', t0 + 2 * 60_000, 3 * DAY, false, true)
     expect(s.retryIn).toBe(-1)
     expect(s.dueAt).toBe(t0 + 2 * 60_000 + 2 * HOUR)
+  })
+})
+
+describe('options on the current list never hold two right answers', () => {
+  it('leaves out options that share an alternative with the answer ("in" with "naar binnen / in")', () => {
+    for (const t of TOETSEN) {
+      for (const q of t.questions) {
+        const right = new Set(alternatives(q.definition).map(normalize))
+        for (let seed = 1; seed <= 40; seed++) {
+          const opts = buildOptions(q, t.questions, makeRng(seed), 'definition', 4, t.language)
+          expect(opts.labels.length).toBe(4)
+          opts.labels.forEach((label, i) => {
+            if (i === opts.answer) return
+            const clash = alternatives(label).map(normalize).some((a) => right.has(a))
+            expect(clash, `${q.word}: "${label}" next to "${q.definition}"`).toBe(false)
+          })
+        }
+      }
+    }
   })
 })

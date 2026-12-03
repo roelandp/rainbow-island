@@ -1,0 +1,350 @@
+{
+  "engels_animals": {
+    "title": "Engels: Animals on the move",
+    "date": null,
+    "theme": "woordjes",
+    "language": "en",
+    "questions": [
+      {
+        "word": "animals",
+        "definition": "dieren",
+        "hint": "Begint met 'ani...'",
+        "sentence": "Lions, birds and fish are ___."
+      },
+      {
+        "word": "pandas",
+        "definition": "panda's",
+        "hint": "Begint met 'pan...'",
+        "sentence": "The ___ climb up a tree."
+      },
+      {
+        "word": "whales",
+        "definition": "walvissen",
+        "hint": "Begint met 'wha...'",
+        "sentence": "Big ___ swim in the sea."
+      },
+      {
+        "word": "birds",
+        "definition": "vogels",
+        "hint": "Begint met 'bir...'",
+        "sentence": "The ___ fly in the air."
+      },
+      {
+        "word": "lions",
+        "definition": "leeuwen",
+        "hint": "Begint met 'lio...'",
+        "sentence": "The ___ sleep in the sun."
+      },
+      {
+        "word": "dolphins",
+        "definition": "dolfijnen",
+        "hint": "Begint met 'dol...'",
+        "sentence": "The ___ jump up and down in the sea."
+      },
+      {
+        "word": "kangaroos",
+        "definition": "kangoeroes",
+        "hint": "Begint met 'kan...'",
+        "sentence": "The ___ jump on the ground."
+      },
+      {
+        "word": "bats",
+        "definition": "vleermuizen",
+        "hint": "Begint met 'ba...'",
+        "sentence": "The ___ sleep in a cave."
+      },
+      {
+        "word": "sharks",
+        "definition": "haaien",
+        "hint": "Begint met 'sha...'",
+        "sentence": "Look at the big, grey ___ in the sea."
+      },
+      {
+        "word": "parrots",
+        "definition": "papegaaien",
+        "hint": "Begint met 'par...'",
+        "sentence": "The ___ sing in the tree."
+      },
+      {
+        "word": "fish",
+        "definition": "vissen",
+        "hint": "Begint met 'fi...'",
+        "sentence": "Lots of ___ swim in the sea."
+      },
+      {
+        "word": "tree",
+        "definition": "boom",
+        "hint": "Begint met 'tr...'",
+        "sentence": "The pandas climb up a ___."
+      },
+      {
+        "word": "sea",
+        "definition": "zee",
+        "hint": "Begint met 's...'",
+        "sentence": "The whales swim in the ___."
+      },
+      {
+        "word": "air",
+        "definition": "lucht",
+        "hint": "Begint met 'a...'",
+        "sentence": "The birds fly in the ___."
+      },
+      {
+        "word": "cave",
+        "definition": "grot",
+        "hint": "Begint met 'ca...'",
+        "sentence": "The bats sleep in a ___."
+      },
+      {
+        "word": "sun",
+        "definition": "zon",
+        "hint": "Begint met 's...'",
+        "sentence": "The lions sleep in the ___."
+      },
+      {
+        "word": "leaves",
+        "definition": "bladeren",
+        "hint": "Begint met 'lea...'",
+        "sentence": "The pandas eat ___."
+      },
+      {
+        "word": "bushes",
+        "definition": "struiken",
+        "hint": "Begint met 'bus...'",
+        "sentence": "The birds sit in the ___."
+      },
+      {
+        "word": "ground",
+        "definition": "grond",
+        "hint": "Begint met 'gro...'",
+        "sentence": "The lions sit on the ___."
+      },
+      {
+        "word": "to look",
+        "definition": "kijken",
+        "hint": "Begint met 'to lo...'",
+        "sentence": "I like ___ at the animals."
+      },
+      {
+        "word": "to listen",
+        "definition": "luisteren",
+        "hint": "Begint met 'to lis...'",
+        "sentence": "I like ___ to the birds."
+      },
+      {
+        "word": "to see",
+        "definition": "zien",
+        "hint": "Begint met 'to s...'",
+        "sentence": "I want ___ the whales."
+      },
+      {
+        "word": "to climb",
+        "definition": "klimmen",
+        "hint": "Begint met 'to cli...'",
+        "sentence": "Pandas like ___ up a tree."
+      },
+      {
+        "word": "to sing",
+        "definition": "zingen",
+        "hint": "Begint met 'to si...'",
+        "sentence": "Birds like ___."
+      },
+      {
+        "word": "to fly",
+        "definition": "vliegen",
+        "hint": "Begint met 'to f...'",
+        "sentence": "Birds like ___ in the air."
+      },
+      {
+        "word": "to sleep",
+        "definition": "slapen",
+        "hint": "Begint met 'to sle...'",
+        "sentence": "Lions like ___ in the sun."
+      },
+      {
+        "word": "to swim",
+        "definition": "zwemmen",
+        "hint": "Begint met 'to sw...'",
+        "sentence": "Fish like ___ in the sea."
+      },
+      {
+        "word": "to jump",
+        "definition": "springen",
+        "hint": "Begint met 'to ju...'",
+        "sentence": "Kangaroos like ___ up and down."
+      },
+      {
+        "word": "to run",
+        "definition": "rennen",
+        "hint": "Begint met 'to r...'",
+        "sentence": "Lions like ___ on the ground."
+      },
+      {
+        "word": "to eat",
+        "definition": "eten",
+        "hint": "Begint met 'to e...'",
+        "sentence": "Pandas like ___ leaves."
+      },
+      {
+        "word": "to watch",
+        "definition": "kijken naar",
+        "hint": "Begint met 'to wat...'",
+        "sentence": "I like ___ the fish."
+      },
+      {
+        "word": "to sit",
+        "definition": "zitten",
+        "hint": "Begint met 'to s...'",
+        "sentence": "Birds like ___ in a tree."
+      },
+      {
+        "word": "to walk",
+        "definition": "lopen",
+        "hint": "Begint met 'to wa...'",
+        "sentence": "Lions like ___ on the ground."
+      },
+      {
+        "word": "to have fun",
+        "definition": "plezier hebben",
+        "hint": "Begint met 'to ha...'",
+        "sentence": "The animals like ___ in the sun."
+      },
+      {
+        "word": "big",
+        "definition": "groot",
+        "hint": "Begint met 'b...'",
+        "sentence": "A whale is very ___."
+      },
+      {
+        "word": "grey",
+        "definition": "grijs",
+        "hint": "Begint met 'gr...'",
+        "sentence": "The big sharks are ___."
+      },
+      {
+        "word": "lots of",
+        "definition": "veel",
+        "hint": "Begint met 'lo...', twee woorden",
+        "sentence": "There are ___ fish in the sea."
+      },
+      {
+        "word": "things",
+        "definition": "dingen",
+        "hint": "Begint met 'thi...'",
+        "sentence": "I can see lots of ___ in the cave."
+      },
+      {
+        "word": "on the move",
+        "definition": "in beweging",
+        "hint": "Begint met 'o...', drie woorden",
+        "sentence": "The animals are ___."
+      },
+      {
+        "word": "in",
+        "definition": "in",
+        "hint": "Begint met 'i...'",
+        "sentence": "The fish swim ___ the sea."
+      },
+      {
+        "word": "on",
+        "definition": "op",
+        "hint": "Begint met 'o...'",
+        "sentence": "The lions sleep ___ the ground."
+      },
+      {
+        "word": "up",
+        "definition": "omhoog",
+        "hint": "Begint met 'u...'",
+        "sentence": "The pandas climb ___ a tree."
+      },
+      {
+        "word": "down",
+        "definition": "omlaag",
+        "hint": "Begint met 'do...'",
+        "sentence": "The kangaroos jump up and ___."
+      },
+      {
+        "word": "into",
+        "definition": "naar binnen / in",
+        "hint": "Begint met 'in...'",
+        "sentence": "The bats fly ___ the cave."
+      },
+      {
+        "word": "out of",
+        "definition": "uit",
+        "hint": "Begint met 'o...', twee woorden",
+        "sentence": "The bats fly ___ the cave."
+      },
+      {
+        "word": "over",
+        "definition": "over",
+        "hint": "Begint met 'ov...'",
+        "sentence": "The birds fly ___ the tree."
+      },
+      {
+        "word": "around",
+        "definition": "rondom",
+        "hint": "Begint met 'aro...'",
+        "sentence": "The lions run ___ the tree."
+      },
+      {
+        "word": "from",
+        "definition": "van / uit",
+        "hint": "Begint met 'fr...'",
+        "sentence": "The bats come ___ the cave."
+      },
+      {
+        "word": "all around",
+        "definition": "overal om je heen",
+        "hint": "Begint met 'a...', twee woorden",
+        "sentence": "Look, there are birds ___!"
+      },
+      {
+        "word": "in the air",
+        "definition": "in de lucht",
+        "hint": "Begint met 'i...', drie woorden",
+        "sentence": "Birds fly ___."
+      },
+      {
+        "word": "in the sea",
+        "definition": "in de zee",
+        "hint": "Begint met 'i...', drie woorden",
+        "sentence": "Whales swim ___."
+      },
+      {
+        "word": "on the ground",
+        "definition": "op de grond",
+        "hint": "Begint met 'o...', drie woorden",
+        "sentence": "Lions sleep ___."
+      },
+      {
+        "word": "Look at the pandas climbing up a tree.",
+        "definition": "Kijk naar de panda's die in een boom klimmen."
+      },
+      {
+        "word": "Listen to the whales singing in the sea.",
+        "definition": "Luister naar de walvissen die zingen in de zee."
+      },
+      {
+        "word": "Can you see the birds flying in the air?",
+        "definition": "Kun je de vogels zien vliegen in de lucht?"
+      },
+      {
+        "word": "Look at the lions sleeping in the sun.",
+        "definition": "Kijk naar de leeuwen die in de zon slapen."
+      },
+      {
+        "word": "Watch the kangaroos jumping up and down.",
+        "definition": "Kijk naar de kangoeroes die op en neer springen."
+      },
+      {
+        "word": "Look at the big, grey sharks – can you see?",
+        "definition": "Kijk naar de grote, grijze haaien – kun je ze zien?"
+      },
+      {
+        "word": "Look at the parrots flying all around.",
+        "definition": "Kijk naar de papegaaien die overal rondvliegen."
+      }
+    ]
+  }
+}

@@ -128,7 +128,7 @@ async function ensureServer() {
 const HOUR = 3_600_000
 function seedSave() {
   const now = Date.now()
-  const raw = JSON.parse(readFileSync(join(ROOT, 'src/content/toetsen/engels_familie.json'), 'utf8'))
+  const raw = JSON.parse(readFileSync(join(ROOT, 'src/content/toetsen/engels_animals.json'), 'utf8'))
   const id = Object.keys(raw)[0]
   const words = {}
   raw[id].questions.forEach((q, i) => {

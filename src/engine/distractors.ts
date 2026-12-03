@@ -1,6 +1,6 @@
 import type { Question } from '../content/types'
 import type { Rng } from './rng'
-import { englishKind, gapFormFor, gapSlot, kindOf, normalize, type Lang } from './text'
+import { alternatives, englishKind, gapFormFor, gapSlot, kindOf, normalize, type Lang } from './text'
 
 export type OptionField = 'word' | 'definition' | 'gap'
 
@@ -23,7 +23,9 @@ function shuffle<T>(rng: Rng, items: T[]): T[] {
  * Picks `count` wrong options for `target`, preferably words of the same kind:
  * Dutch nouns with nouns, -en verbs with verbs, expressions with expressions;
  * English sentences with sentences, phrases with phrases, words with words. Never
- * the same option twice and never the right answer.
+ * the same option twice and never the right answer. An option that shares an
+ * alternative with the answer ("in" next to "naar binnen / in") would also be
+ * right, so it is left out too.
  */
 export function pickDistractors(
   target: Question,
@@ -35,6 +37,8 @@ export function pickDistractors(
 ): Question[] {
   const kind = kindOf(target.word, lang)
   const used = new Set<string>([normalize(textOf(target, field, lang)), normalize(target.word)])
+  const alts = (q: Question) => alternatives(textOf(q, field, lang)).map(normalize)
+  const usedAlts = new Set<string>(alts(target))
   const candidates = shuffle(
     rng,
     pool.filter((q) => normalize(q.word) !== normalize(target.word)),
@@ -56,9 +60,10 @@ export function pickDistractors(
     if (picked.length >= count) break
     const key = normalize(textOf(q, field, lang))
     const wordKey = normalize(q.word)
-    if (used.has(key) || used.has(wordKey)) continue
+    if (used.has(key) || used.has(wordKey) || alts(q).some((a) => usedAlts.has(a))) continue
     used.add(key)
     used.add(wordKey)
+    for (const a of alts(q)) usedAlts.add(a)
     picked.push(q)
   }
   return picked

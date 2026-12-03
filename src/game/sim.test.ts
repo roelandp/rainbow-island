@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { emptyIslands } from '../storage/schema'
 import { addNewIslands } from './islandflow'
 import { islandSteps, landPoints } from './islands'
-import familie from '../content/toetsen/engels_familie.json'
-import { parseToetsen } from '../content'
+// The first list (family, test on 8 October 2026), kept as a fixture: the sprint
+// simulations below are about a dated test, which the current list does not have.
+import familie from './fixtures/engels_familie.json'
+import { parseToetsen, TOETSEN } from '../content'
 import { WordEngine } from '../engine/engine'
 import { checkDutchAnswer, checkTyped } from '../engine/answer'
 import { makeRng } from '../engine/rng'
@@ -57,13 +59,14 @@ const ROUND_TIMES: Record<number, number[]> = {
   4: [7 * 60 + 30, 12 * 60 + 30, 15 * 60 + 30, 19 * 60],
 }
 
-function simulate(seed: number, miss: MissChance, roundsPerDay = ROUNDS_PER_DAY) {
-  const toets = parseToetsen({ familie } as never)[0]
+const FAMILIE = parseToetsen({ familie } as never)[0]
+
+function simulate(seed: number, miss: MissChance, roundsPerDay = ROUNDS_PER_DAY, toets = FAMILIE, start = START) {
   const testDay = toets.date ?? null
   const rng = makeRng(seed)
   let states: Record<string, WordState> = {}
   let lastWord: string | null = null
-  let clock = START
+  let clock = start
   const now = () => clock
 
   const total = toets.questions.length
@@ -78,7 +81,7 @@ function simulate(seed: number, miss: MissChance, roundsPerDay = ROUNDS_PER_DAY)
   let beforeTest: DayLog | null = null
 
   for (let day = 1; day <= MAX_DAYS; day++) {
-    const dayStart = START + (day - 1) * DAY
+    const dayStart = start + (day - 1) * DAY
     const entry: DayLog = { day, date: iso(dayStart), seen: 0, learned: 0, almost: 0, learnedSentences: 0, right: 0, asked: 0, types: {} }
     // Morning round around 8:00 (none on the test day itself: school), afternoon round around 15:30.
     const minutes = entry.date === testDay ? [15 * 60 + 30] : ROUND_TIMES[roundsPerDay]
@@ -188,6 +191,27 @@ describe('simulation: two rounds a day from 4 October, about 75% right at the st
     const again = simulate(20261004, IMPROVING)
     expect(again.beforeTest?.learned).toBe(sim.beforeTest?.learned)
     expect(again.dayLearned).toBe(sim.dayLearned)
+  })
+})
+
+describe('simulation: the current list (Animals on the move), two rounds a day from 3 December', () => {
+  const current = TOETSEN[0]
+  const sim = simulate(20261203, IMPROVING, ROUNDS_PER_DAY, current, new Date(2026, 11, 3, 0, 0, 0).getTime())
+
+  it('is the newest list, with every word of the sheet', () => {
+    expect(current.id).toBe('engels_animals')
+    expect(current.questions.length).toBe(59)
+  })
+
+  it('prints a summary', () => {
+    console.log(summary('Animals on the move', sim))
+    expect(sim.log.length).toBeGreaterThan(0)
+  })
+
+  it('shows every word within two weeks and gets each learned at least once', () => {
+    expect(sim.daySeen).not.toBeNull()
+    expect(sim.daySeen!).toBeLessThanOrEqual(14)
+    expect(sim.dayEverLearned).not.toBeNull()
   })
 })
 
