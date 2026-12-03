@@ -208,6 +208,16 @@ describe('simulation: the current list (Animals on the move), two rounds a day f
     expect(sim.log.length).toBeGreaterThan(0)
   })
 
+  it('knows the test date: Thursday 17 December', () => {
+    expect(sim.testDay).toBe('2026-12-17')
+  })
+
+  it('by the evening before the test: every item seen, most of them learned', () => {
+    expect(sim.beforeTest?.date).toBe('2026-12-16')
+    expect(sim.beforeTest!.seen).toBe(59)
+    expect(sim.beforeTest!.learned).toBeGreaterThanOrEqual(45)
+  })
+
   it('shows every word within two weeks and gets each learned at least once', () => {
     expect(sim.daySeen).not.toBeNull()
     expect(sim.daySeen!).toBeLessThanOrEqual(14)

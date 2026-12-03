@@ -118,7 +118,7 @@ Wensen van Wyne (opname 26 november). Ontwerp: `docs/superpowers/specs/2026-11-2
 
 
 ### Wijzigingen 3 december: nieuwe lijst "Animals on the move"
-- De familie-lijst is weg uit de app; nieuwe toets `engels_animals` (Woordenlijst Engels, Blok 2, middenbouw): 39 woorden, 13 voorzetsels, 7 zinnen = 59 items, letterlijk van het blad (ook het streepje in zin 6). Toetsdatum onbekend: `date: null`.
+- De familie-lijst is weg uit de app; nieuwe toets `engels_animals` (Woordenlijst Engels, Blok 2, middenbouw): 39 woorden, 13 voorzetsels, 7 zinnen = 59 items, letterlijk van het blad (ook het streepje in zin 6). Toetsdatum do 17 december 2026 (van de ouder, staat niet op het blad). Simulatie met 2 rondes per dag vanaf 3 december: avond voor de toets 59/59 gezien, 52 geleerd.
 - Oude voortgang blijft meetellen voor het eiland: `App.countStatus` telt ook woorden van toetsen die niet meer in de app staan.
 - Keuzeknoppen: een afleider die een alternatief deelt met het goede antwoord (zoals "in" bij "naar binnen / in", "uit" bij "van / uit") komt er niet bij (`pickDistractors`), met een test over de echte lijst.
 - De familie-lijst staat nog als fixture in `src/game/fixtures/` voor de sprint-simulaties met toetsdatum.
